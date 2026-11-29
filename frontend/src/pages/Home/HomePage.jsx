@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
+  BookOpen,
   CornerDownRight,
   FileText,
   FolderOpen,
@@ -17,28 +18,24 @@ import {
 import { Link } from 'react-router-dom'
 import SEO from '../../components/SEO.jsx'
 
-/* ------------------------------------------------------------------ */
-/* Moudel AI — Research Workspace                                      */
-/* ------------------------------------------------------------------ */
-
 const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7555D9]'
 
-const ease = 'transition-colors duration-150 motion-reduce:transition-none'
+const transition =
+  'transition-colors duration-150 motion-reduce:transition-none'
 
-const primaryBtn = `inline-flex items-center justify-center gap-2 bg-[#142D29] px-6 py-3.5 text-sm font-medium text-[#F3F5EF] hover:bg-[#263C36] ${ease} ${focusRing}`
+const primaryButton =
+  `inline-flex items-center justify-center gap-2 bg-[#142D29] px-6 py-3.5 text-sm font-medium text-[#F3F5EF] hover:bg-[#263C36] ${transition} ${focusRing}`
 
-const textLink = `inline-flex items-center gap-1.5 text-sm font-medium text-[#20342E] underline decoration-[#B8D7C5] decoration-1 underline-offset-[6px] hover:decoration-[#7555D9] ${ease} ${focusRing}`
+const textLink =
+  `inline-flex items-center gap-2 text-sm font-medium text-[#20342E] underline decoration-[#B8D7C5] underline-offset-[6px] hover:decoration-[#7555D9] ${transition} ${focusRing}`
 
-const navLinkCls = `px-3 py-2 text-[13px] text-[#53645A] hover:bg-[#E8EEE8] hover:text-[#20342E] ${ease} ${focusRing}`
+const navigationLink =
+  `px-3 py-2 text-[13px] text-[#53645A] hover:bg-[#E8EEE8] hover:text-[#20342E] ${transition} ${focusRing}`
 
-/* ------------------------------------------------------------------ */
-/* Content                                                             */
-/* ------------------------------------------------------------------ */
-
-const navItems = [
+const navigationItems = [
   { label: 'Product', href: '#product' },
-  { label: 'How it works', href: '#how-it-works' },
+  { label: 'Research workflow', href: '#how-it-works' },
   { label: 'Workspace', href: '#workspace' },
 ]
 
@@ -53,25 +50,25 @@ const sampleSets = {
         title: 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks',
         authors: 'Lewis et al.',
         year: '2020',
-        relation: 'foundational method',
+        relation: 'Foundational method',
       },
       {
         title: 'Lost in the Middle: How Language Models Use Long Contexts',
         authors: 'Liu et al.',
         year: '2024',
-        relation: 'tests long inputs',
+        relation: 'Long-context evaluation',
       },
       {
         title: 'Dense Passage Retrieval for Open-Domain Question Answering',
         authors: 'Karpukhin et al.',
         year: '2020',
-        relation: 'retrieval component',
+        relation: 'Retrieval method',
       },
       {
         title: 'Longformer: The Long-Document Transformer',
-        authors: 'Beltagy, Peters, Cohan',
+        authors: 'Beltagy, Peters and Cohan',
         year: '2020',
-        relation: 'long-document attention',
+        relation: 'Long-document attention',
       },
     ],
   },
@@ -83,25 +80,25 @@ const sampleSets = {
         title: 'Tackling Climate Change with Machine Learning',
         authors: 'Rolnick et al.',
         year: '2022',
-        relation: 'broad overview',
+        relation: 'Research overview',
       },
       {
         title: 'Deep Learning and Process Understanding for Data-Driven Earth System Science',
         authors: 'Reichstein et al.',
         year: '2019',
-        relation: 'hybrid modelling',
+        relation: 'Hybrid modelling',
       },
       {
         title: 'FourCastNet: A Global Data-Driven High-Resolution Weather Model',
         authors: 'Pathak et al.',
         year: '2022',
-        relation: 'learned forecasting',
+        relation: 'Learned forecasting',
       },
       {
         title: 'Learning Skillful Medium-Range Global Weather Forecasting',
         authors: 'Lam et al.',
         year: '2023',
-        relation: 'medium-range forecasts',
+        relation: 'Medium-range forecasting',
       },
     ],
   },
@@ -113,25 +110,25 @@ const sampleSets = {
         title: 'Dermatologist-Level Classification of Skin Cancer with Deep Neural Networks',
         authors: 'Esteva et al.',
         year: '2017',
-        relation: 'image classification',
+        relation: 'Image classification',
       },
       {
         title: 'Clinically Applicable Deep Learning for Diagnosis and Referral in Retinal Disease',
         authors: 'De Fauw et al.',
         year: '2018',
-        relation: 'referral decisions',
+        relation: 'Referral decisions',
       },
       {
         title: 'Development and Validation of a Deep Learning Algorithm for Detection of Diabetic Retinopathy',
         authors: 'Gulshan et al.',
         year: '2016',
-        relation: 'screening study',
+        relation: 'Screening study',
       },
       {
         title: 'Large Language Models Encode Clinical Knowledge',
         authors: 'Singhal et al.',
         year: '2023',
-        relation: 'clinical questions',
+        relation: 'Clinical questions',
       },
     ],
   },
@@ -140,26 +137,25 @@ const sampleSets = {
 function matchTopic(query) {
   const q = query.toLowerCase()
 
-  if (/climate|weather|carbon|earth|emission/.test(q)) return 'climate'
-  if (/medic|clinic|health|disease|cancer|diagnos|patient/.test(q))
+  if (/climate|weather|carbon|earth|emission/.test(q)) {
+    return 'climate'
+  }
+
+  if (/medic|clinic|health|disease|cancer|diagnos|patient/.test(q)) {
     return 'medical'
-  if (/language|llm|nlp|retriev|transformer|gpt|generation|context/.test(q))
+  }
+
+  if (/language|llm|nlp|retriev|transformer|gpt|generation|context/.test(q)) {
     return 'language'
+  }
 
   return null
 }
 
-const slots = [
-  { x: 16, y: 18.75, path: 'M160 120 C330 120 340 290 500 290', lx: 33, ly: 31.5 },
-  { x: 84, y: 17.2, path: 'M840 110 C670 110 660 290 500 290', lx: 67, ly: 30.5 },
-  { x: 14, y: 67.2, path: 'M140 430 C320 430 340 290 500 290', lx: 31, ly: 56 },
-  { x: 86, y: 68.75, path: 'M860 440 C680 440 660 290 500 290', lx: 69, ly: 57 },
-]
-
 const progression = [
   {
     label: 'Question',
-    session: 'Session 1',
+    session: 'Starting point',
     body: (
       <p className="font-serif text-2xl leading-snug text-[#20342E]">
         How does retrieval affect long-context reasoning?
@@ -168,19 +164,21 @@ const progression = [
   },
   {
     label: 'Sources',
-    session: 'Session 1',
+    session: 'Reading',
     body: (
       <div>
         <p className="font-serif text-xl leading-snug text-[#20342E]">
           Lost in the Middle: How Language Models Use Long Contexts
         </p>
-        <p className="mt-2 text-xs text-[#53645A]">Liu et al. · 2024</p>
+        <p className="mt-2 text-xs text-[#53645A]">
+          Liu et al., 2024
+        </p>
       </div>
     ),
   },
   {
     label: 'Notes',
-    session: 'Session 2',
+    session: 'Reflection',
     body: (
       <p className="font-serif text-xl leading-snug text-[#7555D9]">
         Evidence selection may matter as much as context length.
@@ -189,7 +187,7 @@ const progression = [
   },
   {
     label: 'Next direction',
-    session: 'Session 3',
+    session: 'Further research',
     body: (
       <p className="font-serif text-xl leading-snug text-[#20342E]">
         Compare retrieval-based and long-context approaches.
@@ -202,69 +200,78 @@ const workspacePapers = [
   {
     n: 1,
     title: 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks',
-    meta: 'Lewis et al. · 2020',
-    summary: 'Grounds generation in retrieved documents rather than model memory alone.',
+    meta: 'Lewis et al., 2020',
+    summary:
+      'Grounds generation in retrieved documents rather than model memory alone.',
   },
   {
     n: 2,
     title: 'Lost in the Middle: How Language Models Use Long Contexts',
-    meta: 'Liu et al. · 2024',
-    summary: 'Shows uneven use of information depending on where it sits in a long input.',
+    meta: 'Liu et al., 2024',
+    summary:
+      'Examines how information position affects the use of long inputs.',
     note: true,
   },
   {
     n: 3,
     title: 'Dense Passage Retrieval for Open-Domain Question Answering',
-    meta: 'Karpukhin et al. · 2020',
-    summary: 'Learns dense representations for finding relevant passages.',
+    meta: 'Karpukhin et al., 2020',
+    summary:
+      'Learns dense representations for finding relevant passages.',
   },
 ]
 
 const features = [
   {
-    n: '01',
-    title: 'Discover relevant research.',
-    text: 'Begin with a question in plain language and explore papers related to what you want to understand.',
+    title: 'Find research around a question',
+    text:
+      'Start with a research question and explore academic papers related to the subject you want to understand.',
     detail: (
-      <div className="border-b border-[#D7E0D8] pb-3">
-        <p className="flex items-center gap-2 text-[11px] font-medium text-[#53645A]">
-          <Search size={12} aria-hidden="true" /> Research question
+      <div className="border-t border-[#D7E0D8] pt-4">
+        <p className="text-xs font-medium text-[#53645A]">
+          Example research question
         </p>
-        <p className="mt-2 font-serif text-lg text-[#20342E]">
+        <p className="mt-2 font-serif text-lg leading-snug text-[#20342E]">
           How does retrieval affect long-context reasoning?
         </p>
       </div>
     ),
   },
   {
-    n: '02',
-    title: 'Organize papers into collections.',
-    text: 'Give each research direction a place of its own. Keep related papers together instead of scattering them across tabs and downloads.',
+    title: 'Keep related papers together',
+    text:
+      'Organize sources into collections built around a topic, project or research direction.',
     detail: (
       <div className="flex items-center gap-3 border border-[#D7E0D8] bg-[#E8EEE8] px-4 py-3">
-        <FolderOpen size={16} className="shrink-0 text-[#263C36]" aria-hidden="true" />
+        <FolderOpen
+          size={17}
+          className="shrink-0 text-[#263C36]"
+          aria-hidden="true"
+        />
         <div className="min-w-0">
           <p className="truncate text-sm font-medium text-[#20342E]">
             Long-context research
           </p>
-          <p className="text-xs text-[#53645A]">3 sources saved</p>
+          <p className="mt-1 text-xs text-[#53645A]">
+            Example collection
+          </p>
         </div>
       </div>
     ),
   },
   {
-    n: '03',
-    title: 'Keep notes connected to sources.',
-    text: 'Capture observations as you read. Use notes and tags to keep useful ideas connected to the research behind them.',
+    title: 'Connect notes to their sources',
+    text:
+      'Capture observations while reading. Keep useful notes and tags connected to the papers that informed them.',
     detail: (
-      <div>
+      <div className="border-t border-[#D7E0D8] pt-4">
         <p className="text-sm font-medium text-[#20342E]">
-          Lost in the Middle · 2024
+          Lost in the Middle, 2024
         </p>
-        <p className="mt-2 border-l-2 border-[#7555D9] pl-3 font-serif text-base text-[#7555D9]">
+        <p className="mt-2 border-l-2 border-[#7555D9] pl-3 font-serif text-base leading-snug text-[#6245BD]">
           Evidence selection may matter as much as context length.
         </p>
-        <div className="mt-3 flex gap-1.5">
+        <div className="mt-3 flex flex-wrap gap-2">
           <Chip tone="sage">Evaluation</Chip>
           <Chip tone="sage">Retrieval</Chip>
         </div>
@@ -272,15 +279,16 @@ const features = [
     ),
   },
   {
-    n: '04',
-    title: 'Continue where your research left off.',
-    text: 'Return to your questions, sources, and earlier thinking without having to reconstruct the entire research trail.',
+    title: 'Return to earlier research',
+    text:
+      'Revisit previous questions, saved sources and earlier observations instead of rebuilding your research trail from memory.',
     detail: (
-      <div>
-        <p className="flex items-center gap-2 text-[11px] font-medium text-[#53645A]">
-          <History size={12} aria-hidden="true" /> Research direction
+      <div className="border-t border-[#D7E0D8] pt-4">
+        <p className="flex items-center gap-2 text-xs font-medium text-[#53645A]">
+          <History size={13} aria-hidden="true" />
+          A previous research direction
         </p>
-        <p className="mt-2 font-serif text-lg text-[#20342E]">
+        <p className="mt-2 font-serif text-lg leading-snug text-[#20342E]">
           Compare retrieval-based and long-context approaches.
         </p>
       </div>
@@ -289,7 +297,7 @@ const features = [
 ]
 
 /* ------------------------------------------------------------------ */
-/* Primitives                                                          */
+/* Shared components                                                    */
 /* ------------------------------------------------------------------ */
 
 function BrandMark({ size = 32 }) {
@@ -325,16 +333,13 @@ function Brand() {
 
 function Heading({
   as: Tag = 'h2',
-  tight = false,
   className = '',
   children,
   ...props
 }) {
   return (
     <Tag
-      className={`m-0! font-serif! font-normal! text-[#20342E]! ${
-        tight ? 'tracking-[-0.035em]!' : 'tracking-[-0.015em]!'
-      } ${className}`}
+      className={`m-0 font-serif font-normal text-[#20342E] tracking-[-0.025em] ${className}`}
       {...props}
     >
       {children}
@@ -342,11 +347,10 @@ function Heading({
   )
 }
 
-function Chip({ children, tone = 'violet' }) {
+function Chip({ children, tone = 'plain' }) {
   const tones = {
-    violet: 'bg-[#EEE9FC] text-[#6245BD]',
     sage: 'bg-[#E2ECE4] text-[#263C36]',
-    plain: 'border border-[#D7E0D8] bg-transparent text-[#53645A]',
+    plain: 'border border-[#D7E0D8] text-[#53645A]',
   }
 
   return (
@@ -358,24 +362,20 @@ function Chip({ children, tone = 'violet' }) {
   )
 }
 
-function Cite({ n }) {
+function Citation({ n }) {
   return (
-    <span className="mx-0.5 inline-flex min-w-[1.25rem] items-center justify-center bg-[#EEE9FC] px-1 text-[11px] font-medium text-[#6245BD]">
+    <span className="mx-0.5 inline-flex min-w-5 items-center justify-center bg-[#E2ECE4] px-1 text-[11px] font-medium text-[#263C36]">
       {n}
     </span>
   )
 }
 
-function ThreadRule() {
-  return (
-    <div className="relative border-t border-[#D7E0D8]" aria-hidden="true">
-      <span className="absolute -top-[4px] left-0 size-2 rounded-full bg-[#7555D9]" />
-    </div>
-  )
+function SectionRule() {
+  return <div className="border-t border-[#D7E0D8]" aria-hidden="true" />
 }
 
 /* ------------------------------------------------------------------ */
-/* Navigation                                                          */
+/* Navigation                                                           */
 /* ------------------------------------------------------------------ */
 
 function Header() {
@@ -384,13 +384,18 @@ function Header() {
   useEffect(() => {
     if (!open) return undefined
 
-    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    const onKey = (event) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
 
     window.addEventListener('keydown', onKey)
+
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const close = () => setOpen(false)
+  function closeMenu() {
+    setOpen(false)
+  }
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#D7E0D8] bg-[#F3F5EF]">
@@ -399,33 +404,38 @@ function Header() {
           <Brand />
         </div>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
-          {navItems.map((item) => (
-            <a key={item.href} href={item.href} className={navLinkCls}>
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-1 md:flex"
+        >
+          {navigationItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className={navigationLink}
+            >
               {item.label}
             </a>
           ))}
         </nav>
 
         <div className="hidden items-center justify-end gap-4 md:flex md:flex-1">
-          <Link to="/login" className={navLinkCls}>
+          <Link to="/login" className={navigationLink}>
             Log in
           </Link>
-          <Link
-            to="/signup"
-            className={`bg-[#142D29] px-5 py-2.5 text-[13px] font-medium text-[#F3F5EF] hover:bg-[#263C36] ${ease} ${focusRing}`}
-          >
-            Get started
+
+          <Link to="/signup" className={primaryButton}>
+            Create a research workspace
           </Link>
         </div>
 
         <button
           type="button"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
-          className={`grid size-10 place-items-center border border-[#D7E0D8] text-[#20342E] hover:bg-[#E2ECE4] md:hidden ${ease} ${focusRing}`}
+          className={`grid size-10 place-items-center border border-[#D7E0D8] text-[#20342E] hover:bg-[#E2ECE4] md:hidden ${transition} ${focusRing}`}
         >
           {open ? (
             <X size={18} aria-hidden="true" />
@@ -438,39 +448,39 @@ function Header() {
       {open && (
         <nav
           id="mobile-menu"
-          aria-label="Mobile"
+          aria-label="Mobile navigation"
           className="border-t border-[#D7E0D8] bg-[#F3F5EF] px-4 pb-5 pt-2 sm:px-8 md:hidden"
         >
           <ul>
-            {[...navItems, { label: 'Log in', to: '/login' }].map((item) => (
-              <li key={item.label} className="border-b border-[#D7E0D8]">
-                {item.to ? (
-                  <Link
-                    to={item.to}
-                    onClick={close}
-                    className={`block py-3.5 text-base text-[#20342E] ${focusRing}`}
-                  >
-                    {item.label}
-                  </Link>
-                ) : (
-                  <a
-                    href={item.href}
-                    onClick={close}
-                    className={`block py-3.5 text-base text-[#20342E] ${focusRing}`}
-                  >
-                    {item.label}
-                  </a>
-                )}
+            {navigationItems.map((item) => (
+              <li key={item.href} className="border-b border-[#D7E0D8]">
+                <a
+                  href={item.href}
+                  onClick={closeMenu}
+                  className={`block py-3.5 text-base text-[#20342E] ${focusRing}`}
+                >
+                  {item.label}
+                </a>
               </li>
             ))}
+
+            <li className="border-b border-[#D7E0D8]">
+              <Link
+                to="/login"
+                onClick={closeMenu}
+                className={`block py-3.5 text-base text-[#20342E] ${focusRing}`}
+              >
+                Log in
+              </Link>
+            </li>
           </ul>
 
           <Link
             to="/signup"
-            onClick={close}
-            className={`${primaryBtn} mt-5 w-full`}
+            onClick={closeMenu}
+            className={`${primaryButton} mt-5 w-full`}
           >
-            Get started
+            Create a research workspace
           </Link>
         </nav>
       )}
@@ -479,7 +489,7 @@ function Header() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Hero                                                                */
+/* Hero                                                                 */
 /* ------------------------------------------------------------------ */
 
 function HeroCluster() {
@@ -487,40 +497,51 @@ function HeroCluster() {
     {
       n: 1,
       title: 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks',
-      meta: 'Lewis et al. · 2020',
+      meta: 'Lewis et al., 2020',
     },
     {
       n: 2,
       title: 'Lost in the Middle: How Language Models Use Long Contexts',
-      meta: 'Liu et al. · 2024',
+      meta: 'Liu et al., 2024',
     },
     {
       n: 3,
       title: 'Dense Passage Retrieval for Open-Domain Question Answering',
-      meta: 'Karpukhin et al. · 2020',
+      meta: 'Karpukhin et al., 2020',
     },
   ]
 
   return (
     <div className="border border-[#D7E0D8] bg-white p-5 sm:p-7">
       <div className="flex items-center justify-between gap-4 border-b border-[#D7E0D8] pb-4">
-        <p className="text-xs font-medium text-[#20342E]">Research question</p>
-        <Chip tone="plain">Research example</Chip>
+        <p className="text-sm font-medium text-[#20342E]">
+          Research question
+        </p>
+        <span className="text-xs text-[#53645A]">
+          Illustrative example
+        </span>
       </div>
 
-      <div className="mt-5 grid gap-8 sm:grid-cols-[minmax(0,1fr)_13rem] sm:gap-10">
+      <p className="mt-5 max-w-xl font-serif text-2xl leading-snug text-[#20342E]">
+        How does retrieval affect long-context reasoning?
+      </p>
+
+      <div className="mt-7 grid gap-8 sm:grid-cols-[minmax(0,1fr)_13rem] sm:gap-10">
         <ol className="relative ml-1.5 space-y-6 border-l border-[#B8D7C5] pl-6">
           {papers.map((paper) => (
             <li key={paper.n} className="relative">
               <span
                 aria-hidden="true"
-                className="absolute -left-[29px] top-2 size-[7px] rounded-full bg-[#7555D9]"
+                className="absolute -left-[29px] top-2 size-[7px] rounded-full bg-[#263C36]"
               />
+
               <p className="font-serif text-lg leading-snug text-[#20342E]">
                 {paper.title}
               </p>
+
               <p className="mt-1 flex items-center gap-1 text-xs text-[#53645A]">
-                <Cite n={paper.n} /> {paper.meta}
+                <Citation n={paper.n} />
+                {paper.meta}
               </p>
             </li>
           ))}
@@ -530,14 +551,16 @@ function HeroCluster() {
           <p className="font-serif text-lg leading-snug text-[#263C36]">
             Evidence selection may matter as much as context length.
           </p>
+
           <p className="mt-3 flex items-center gap-1 text-xs text-[#53645A]">
-            <CornerDownRight size={12} aria-hidden="true" /> see <Cite n={2} />
+            <CornerDownRight size={12} aria-hidden="true" />
+            Related to <Citation n={2} />
           </p>
         </div>
       </div>
 
-      <div className="mt-7 flex items-center gap-2.5 border-t border-[#D7E0D8] pt-5 text-sm text-[#263C36]">
-        <FolderOpen size={15} aria-hidden="true" />
+      <div className="mt-7 flex flex-wrap items-center gap-2.5 border-t border-[#D7E0D8] pt-5 text-sm">
+        <FolderOpen size={15} className="text-[#263C36]" aria-hidden="true" />
         <span className="text-[#53645A]">Collection</span>
         <span className="font-medium text-[#20342E]">
           Long-context research
@@ -549,36 +572,38 @@ function HeroCluster() {
 
 function Hero() {
   return (
-    <section className="px-4 pb-20 pt-10 sm:px-8 lg:pb-28 lg:pt-14">
+    <section className="px-4 pb-20 pt-14 sm:px-8 lg:pb-28 lg:pt-20">
       <div className="mx-auto max-w-[1400px]">
-        <ThreadRule />
+        <SectionRule />
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-8">
+        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-9">
             <Heading
               as="h1"
-              tight
-              className="max-w-5xl text-[clamp(2.7rem,7.5vw,7rem)]! leading-[1.02]!"
+              className="max-w-5xl text-[clamp(2.6rem,7vw,6.5rem)] leading-[1.04]"
             >
-              Turn research questions into connected knowledge.
+              A research workspace for questions, papers and connected ideas.
             </Heading>
 
             <p className="mt-7 max-w-2xl text-lg leading-8 text-[#53645A]">
-              Discover academic papers, organize your sources, capture
-              insights, and build a research trail that grows with every
-              question.
+              Moudel helps you explore academic papers, organize sources
+              into collections, capture research notes and return to the
+              connections you discover along the way.
             </p>
           </div>
 
           <aside className="border-l-2 border-[#B8D7C5] pl-5 lg:col-span-3 lg:col-start-10 lg:mt-2">
-            <p className="text-xs font-medium text-[#53645A]">
-              Start with a question
+            <p className="text-sm font-medium text-[#20342E]">
+              Begin with a question
             </p>
-            <p className="mt-3 font-serif text-2xl leading-snug text-[#20342E]">
+
+            <p className="mt-3 font-serif text-xl leading-snug text-[#20342E]">
               How does retrieval affect long-context reasoning?
             </p>
+
             <p className="mt-4 text-sm leading-6 text-[#53645A]">
-              Follow the connections between questions, papers, and ideas.
+              Explore how a question can lead to papers, observations
+              and further research.
             </p>
           </aside>
         </div>
@@ -586,19 +611,20 @@ function Hero() {
         <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:items-center lg:gap-8">
           <div className="lg:col-span-4">
             <div className="flex flex-col items-start gap-5">
-              <Link to="/signup" className={primaryBtn}>
-                Get started <ArrowRight size={16} aria-hidden="true" />
+              <Link to="/signup" className={primaryButton}>
+                Create a research workspace
+                <ArrowRight size={16} aria-hidden="true" />
               </Link>
 
               <a href="#product" className={textLink}>
-                Explore the research experience
+                See how research connects
                 <ArrowRight size={14} aria-hidden="true" />
               </a>
             </div>
 
-            <p className="mt-8 max-w-sm text-xs leading-5 text-[#53645A]">
-              Explore an example of how a research question can connect
-              sources, insights, and a collection.
+            <p className="mt-8 max-w-sm text-sm leading-6 text-[#53645A]">
+              Keep the question, the papers you read and the ideas
+              you develop within the same research context.
             </p>
           </div>
 
@@ -612,13 +638,15 @@ function Hero() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Interactive research map                                            */
+/* Interactive research map                                             */
 /* ------------------------------------------------------------------ */
 
 function TopicButtons({ onPick, active }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="mr-1 text-xs text-[#53645A]">Explore</span>
+      <span className="mr-1 text-xs text-[#53645A]">
+        Sample topics
+      </span>
 
       {topics.map((topic) => (
         <button
@@ -626,10 +654,10 @@ function TopicButtons({ onPick, active }) {
           type="button"
           onClick={() => onPick(topic)}
           aria-pressed={active === topic}
-          className={`border px-3 py-1.5 text-xs ${ease} ${focusRing} ${
+          className={`border px-3 py-1.5 text-xs ${transition} ${focusRing} ${
             active === topic
-              ? 'border-[#7555D9] bg-[#EEE9FC] text-[#6245BD]'
-              : 'border-[#D7E0D8] text-[#53645A] hover:border-[#7555D9] hover:bg-[#E8EEE8]'
+              ? 'border-[#263C36] bg-[#E2ECE4] text-[#20342E]'
+              : 'border-[#D7E0D8] text-[#53645A] hover:border-[#263C36] hover:bg-white'
           }`}
         >
           {topic}
@@ -639,19 +667,53 @@ function TopicButtons({ onPick, active }) {
   )
 }
 
-const nodePos = 'lg:absolute lg:-translate-x-1/2 lg:-translate-y-1/2'
+const mapSlots = [
+  {
+    x: 16,
+    y: 18.75,
+    path: 'M160 120 C330 120 340 290 500 290',
+    lx: 33,
+    ly: 31.5,
+  },
+  {
+    x: 84,
+    y: 17.2,
+    path: 'M840 110 C670 110 660 290 500 290',
+    lx: 67,
+    ly: 30.5,
+  },
+  {
+    x: 14,
+    y: 67.2,
+    path: 'M140 430 C320 430 340 290 500 290',
+    lx: 31,
+    ly: 56,
+  },
+  {
+    x: 86,
+    y: 68.75,
+    path: 'M860 440 C680 440 660 290 500 290',
+    lx: 69,
+    ly: 57,
+  },
+]
+
+const mapPosition =
+  'lg:absolute lg:-translate-x-1/2 lg:-translate-y-1/2'
 
 function Constellation() {
-  const initial = 'How does retrieval affect long-context reasoning?'
-  const [query, setQuery] = useState(initial)
-  const [submitted, setSubmitted] = useState(initial)
+  const initialQuestion =
+    'How does retrieval affect long-context reasoning?'
+
+  const [query, setQuery] = useState(initialQuestion)
+  const [submitted, setSubmitted] = useState(initialQuestion)
 
   const key = useMemo(
     () => (submitted.trim() ? matchTopic(submitted) : null),
     [submitted]
   )
 
-  const set = key ? sampleSets[key] : null
+  const sample = key ? sampleSets[key] : null
   const activeTopic = topics.includes(submitted) ? submitted : null
 
   function handleSubmit(event) {
@@ -673,20 +735,17 @@ function Constellation() {
       <div className="mx-auto max-w-[1400px]">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="mb-4 text-sm font-medium text-[#7555D9]">
-              Explore connected research
-            </p>
             <Heading
               id="product-title"
-              className="max-w-2xl text-[clamp(2rem,5vw,3.75rem)]! leading-[1.08]!"
+              className="max-w-2xl text-[clamp(2rem,5vw,3.75rem)] leading-[1.08]"
             >
-              One question can lead to many discoveries.
+              Follow a research question through its sources and ideas.
             </Heading>
           </div>
 
-          <p className="max-w-xs border-l-2 border-[#7555D9] pl-4 text-xs leading-5 text-[#53645A]">
-            Explore sample research connections. The examples below are
-            illustrative, not live search results.
+          <p className="max-w-sm border-l-2 border-[#B8D7C5] pl-4 text-sm leading-6 text-[#53645A]">
+            This interactive preview uses a small set of illustrative
+            examples. It does not perform a live academic search.
           </p>
         </div>
 
@@ -698,10 +757,10 @@ function Constellation() {
             preserveAspectRatio="none"
             fill="none"
           >
-            {set &&
-              slots.map((slot, i) => (
+            {sample &&
+              mapSlots.map((slot, index) => (
                 <path
-                  key={i}
+                  key={index}
                   d={slot.path}
                   stroke="#B8D7C5"
                   strokeWidth="1"
@@ -709,7 +768,7 @@ function Constellation() {
                 />
               ))}
 
-            {set && (
+            {sample && (
               <>
                 <path
                   d="M500 290 C500 400 400 440 400 560"
@@ -730,83 +789,96 @@ function Constellation() {
           </svg>
 
           <div
-            className={`${nodePos} z-10 border border-[#D7E0D8] bg-white p-5 lg:left-1/2 lg:top-[45.3%] lg:w-[25rem]`}
+            className={`${mapPosition} z-10 border border-[#D7E0D8] bg-white p-5 lg:left-1/2 lg:top-[45.3%] lg:w-[25rem]`}
           >
             <form
               onSubmit={handleSubmit}
               role="search"
-              aria-label="Research preview search"
+              aria-label="Research question preview"
             >
               <label
                 htmlFor="journal-query"
-                className="flex items-center gap-2 text-xs font-medium text-[#6245BD]"
+                className="flex items-center gap-2 text-sm font-medium text-[#20342E]"
               >
-                <Search size={13} aria-hidden="true" />
-                Your research question
+                <Search size={14} aria-hidden="true" />
+                Research question
               </label>
 
               <input
                 id="journal-query"
                 type="text"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(event) => setQuery(event.target.value)}
                 placeholder="What do you want to understand?"
                 autoComplete="off"
                 className={`mt-3 w-full rounded-none border-0 border-b border-[#D7E0D8] bg-transparent px-0 py-3 font-serif text-xl text-[#20342E] placeholder:text-[#718077] focus:border-[#7555D9] focus:outline-none ${focusRing}`}
               />
 
-              <button type="submit" className={`${primaryBtn} mt-5 w-full !py-3`}>
-                Explore question <ArrowRight size={15} aria-hidden="true" />
+              <button
+                type="submit"
+                className={`${primaryButton} mt-5 w-full !py-3`}
+              >
+                Explore example
+                <ArrowRight size={15} aria-hidden="true" />
               </button>
             </form>
 
             <div className="mt-4">
-              <TopicButtons onPick={pickTopic} active={activeTopic} />
+              <TopicButtons
+                onPick={pickTopic}
+                active={activeTopic}
+              />
             </div>
 
             <p
               aria-live="polite"
               className="mt-4 break-words text-xs leading-5 text-[#53645A]"
             >
-              {set
-                ? `Illustrative sample for “${submitted}”.`
+              {sample
+                ? `Showing an illustrative example for "${submitted}".`
                 : submitted
-                  ? `No sample for “${submitted}” in this preview.`
-                  : 'Enter a question or choose a research topic.'}
+                  ? `There is no matching sample for "${submitted}".`
+                  : 'Enter a question or choose a sample topic.'}
             </p>
           </div>
 
-          {set ? (
+          {sample ? (
             <>
-              {set.papers.map((paper, i) => {
-                const slot = slots[i]
+              {sample.papers.map((paper, index) => {
+                const slot = mapSlots[index]
 
                 return (
                   <div
                     key={paper.title}
-                    style={{ '--x': `${slot.x}%`, '--y': `${slot.y}%` }}
-                    className={`${nodePos} bg-[#E8EEE8] max-lg:ml-2 max-lg:border-l max-lg:border-[#B8D7C5] max-lg:pl-5 lg:left-[var(--x)] lg:top-[var(--y)] lg:w-[15rem] lg:border-t lg:border-[#B8D7C5] lg:pt-3`}
+                    style={{
+                      '--x': `${slot.x}%`,
+                      '--y': `${slot.y}%`,
+                    }}
+                    className={`${mapPosition} max-lg:ml-2 max-lg:border-l max-lg:border-[#B8D7C5] max-lg:pl-5 lg:left-[var(--x)] lg:top-[var(--y)] lg:w-[15rem] lg:border-t lg:border-[#B8D7C5] lg:pt-3`}
                   >
-                    <p className="flex items-center gap-1.5 text-[11px] text-[#6245BD] lg:hidden">
+                    <p className="flex items-center gap-1.5 text-xs text-[#53645A] lg:hidden">
                       <CornerDownRight size={12} aria-hidden="true" />
                       {paper.relation}
                     </p>
 
-                    <p className="font-serif text-base leading-snug text-[#20342E] max-lg:mt-1">
+                    <p className="mt-1 font-serif text-base leading-snug text-[#20342E]">
                       {paper.title}
                     </p>
 
                     <p className="mt-1.5 text-xs text-[#53645A]">
-                      {paper.authors} · {paper.year}
+                      {paper.authors}, {paper.year}
                     </p>
                   </div>
                 )
               })}
 
-              {set.papers.map((paper, i) => (
+              {sample.papers.map((paper, index) => (
                 <span
                   key={`label-${paper.title}`}
-                  style={{ left: `${slots[i].lx}%`, top: `${slots[i].ly}%` }}
+                  style={{
+                    left: `${mapSlots[index].lx}%`,
+                    top: `${mapSlots[index].ly}%`,
+                  }}
                   className="absolute z-[5] hidden -translate-x-1/2 -translate-y-1/2 bg-[#E8EEE8] px-1.5 text-[11px] text-[#53645A] lg:block"
                 >
                   {paper.relation}
@@ -815,52 +887,53 @@ function Constellation() {
 
               <span
                 style={{ left: '45.5%', top: '67%' }}
-                className="absolute z-[5] hidden -translate-x-1/2 -translate-y-1/2 bg-[#E8EEE8] px-1.5 text-[11px] text-[#6245BD] lg:block"
+                className="absolute z-[5] hidden -translate-x-1/2 -translate-y-1/2 bg-[#E8EEE8] px-1.5 text-[11px] text-[#53645A] lg:block"
               >
                 leads to
               </span>
 
               <span
                 style={{ left: '61%', top: '89.5%' }}
-                className="absolute z-[5] hidden -translate-x-1/2 -translate-y-1/2 bg-[#E8EEE8] px-1.5 text-[11px] text-[#263C36] lg:block"
+                className="absolute z-[5] hidden -translate-x-1/2 -translate-y-1/2 bg-[#E8EEE8] px-1.5 text-[11px] text-[#53645A] lg:block"
               >
-                filed in
+                organized in
               </span>
 
               <div
-                className={`${nodePos} bg-[#E8EEE8] max-lg:ml-2 max-lg:border-l max-lg:border-[#7555D9] max-lg:pl-5 lg:left-[40%] lg:top-[87.5%] lg:w-[17rem]`}
+                className={`${mapPosition} max-lg:ml-2 max-lg:border-l max-lg:border-[#7555D9] max-lg:pl-5 lg:left-[40%] lg:top-[87.5%] lg:w-[17rem]`}
               >
                 <p className="flex items-center gap-1.5 text-xs font-medium text-[#53645A]">
                   <Pencil size={12} aria-hidden="true" />
-                  Research insight
+                  Research note
                 </p>
-                <p className="mt-1.5 font-serif text-lg leading-snug text-[#6245BD]">
-                  {set.note}
+
+                <p className="mt-1.5 font-serif text-lg leading-snug text-[#20342E]">
+                  {sample.note}
                 </p>
               </div>
 
-              <div className={`${nodePos} max-lg:ml-2 lg:left-[80%] lg:top-[91.4%]`}>
+              <div
+                className={`${mapPosition} max-lg:ml-2 lg:left-[80%] lg:top-[91.4%]`}
+              >
                 <span className="inline-flex items-center gap-2.5 border border-[#B8D7C5] bg-[#E2ECE4] px-3.5 py-2 text-sm text-[#263C36]">
                   <FolderOpen size={15} aria-hidden="true" />
-                  <span>
-                    <span className="text-[#53645A]">Collection, </span>
-                    <span className="font-medium">{set.collection}</span>
+                  <span className="font-medium">
+                    {sample.collection}
                   </span>
                 </span>
               </div>
             </>
           ) : (
             <div
-              className={`${nodePos} max-w-md border border-dashed border-[#B8D7C5] px-5 py-6 text-center lg:left-1/2 lg:top-[86%] lg:w-[26rem]`}
+              className={`${mapPosition} max-w-md border border-dashed border-[#B8C8BC] px-5 py-6 text-center lg:left-1/2 lg:top-[86%] lg:w-[26rem]`}
             >
               <p className="font-serif text-xl text-[#20342E]">
-                {submitted
-                  ? 'No matching sample in this preview'
-                  : 'Your research map starts here'}
+                No matching example
               </p>
+
               <p className="mt-2 text-sm leading-6 text-[#53645A]">
-                Choose one of the sample topics above to explore how a
-                question can connect papers, an insight, and a collection.
+                Choose one of the sample topics to see how a question
+                can connect papers, a research note and a collection.
               </p>
             </div>
           )}
@@ -871,7 +944,7 @@ function Constellation() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Research timeline                                                   */
+/* Research workflow                                                    */
 /* ------------------------------------------------------------------ */
 
 function Progress() {
@@ -883,43 +956,43 @@ function Progress() {
     >
       <div className="mx-auto max-w-[1400px]">
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <p className="mb-4 text-sm font-medium text-[#7555D9]">
-              Research over time
-            </p>
+          <div className="lg:col-span-7">
             <Heading
               id="how-title"
-              className="text-[clamp(2rem,5vw,3.75rem)]! leading-[1.08]!"
+              className="text-[clamp(2rem,5vw,3.75rem)] leading-[1.08]"
             >
-              Let every session build on the last.
+              Research develops over time. Your workspace should keep up.
             </Heading>
           </div>
 
           <p className="max-w-md text-[15px] leading-7 text-[#53645A] lg:col-span-4 lg:col-start-9 lg:self-end">
-            Research rarely follows a straight line. Questions lead to
-            sources, sources lead to observations, and observations open
-            up new directions.
+            A question leads to sources. Reading leads to observations.
+            Those observations can lead to a better question. Keep
+            that progression connected.
           </p>
         </div>
 
         <ol className="mt-16 lg:grid lg:grid-cols-4 lg:items-start">
-          {progression.map((stage, i) => (
+          {progression.map((stage, index) => (
             <li
               key={stage.label}
-              style={{ '--i': i }}
+              style={{ '--i': index }}
               className="relative border-t border-[#D7E0D8] pb-10 pt-5 lg:mt-[calc(var(--i)*4.5rem)] lg:border-l lg:pl-6 lg:pr-5 lg:first:border-l-0 lg:first:pl-0"
             >
               <span
                 aria-hidden="true"
-                className="absolute -top-[5px] left-0 size-[9px] rounded-full bg-[#7555D9] lg:left-[-5px] lg:first:left-0"
+                className="absolute -top-[5px] left-0 size-[9px] bg-[#263C36] lg:left-[-5px] lg:first:left-0"
               />
 
-              <p className="flex items-center justify-between gap-3 text-xs font-medium">
-                <span className="text-[#6245BD]">
-                  {String(i + 1).padStart(2, '0')} — {stage.label}
+              <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
+                <span className="font-medium text-[#20342E]">
+                  {stage.label}
                 </span>
-                <span className="text-[#53645A]">{stage.session}</span>
-              </p>
+
+                <span className="text-[#53645A]">
+                  {stage.session}
+                </span>
+              </div>
 
               <div className="mt-5">{stage.body}</div>
             </li>
@@ -935,7 +1008,7 @@ function Progress() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Workspace showcase                                                  */
+/* Workspace example                                                    */
 /* ------------------------------------------------------------------ */
 
 function Workspace() {
@@ -954,52 +1027,47 @@ function Workspace() {
       <div className="mx-auto max-w-[1400px]">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="mb-4 text-sm font-medium text-[#7555D9]">
-              Inside a research workspace
-            </p>
             <Heading
               id="workspace-title"
-              className="text-[clamp(2rem,5vw,3.75rem)]! leading-[1.08]!"
+              className="text-[clamp(2rem,5vw,3.75rem)] leading-[1.08]"
             >
-              Your sources, notes, and ideas belong together.
+              Keep the papers and thinking behind a project together.
             </Heading>
           </div>
 
           <p className="max-w-sm text-sm leading-7 text-[#53645A] lg:col-span-4 lg:col-start-9">
-            Keep the material behind a research question organized in one
-            place, with room for the thinking that develops around it.
+            A research question gives your work a focus. Collections,
+            notes, tags and source references help preserve the context
+            around it.
           </p>
         </div>
 
         <div
           role="group"
-          aria-label="Illustrative preview of a Moudel research project"
+          aria-label="Illustrative research workspace"
           className="mt-12 border border-[#D7E0D8] bg-white lg:grid lg:grid-cols-[4.5rem_minmax(0,1fr)_14rem]"
         >
           <ul className="flex overflow-x-auto border-b border-[#D7E0D8] lg:flex-col lg:overflow-visible lg:border-b-0 lg:border-r">
-            {collections.map((c) => (
+            {collections.map((collection) => (
               <li
-                key={c.name}
+                key={collection.name}
                 className={`shrink-0 whitespace-nowrap px-4 py-3 text-xs lg:flex-1 lg:px-0 lg:py-6 lg:text-center lg:[writing-mode:vertical-rl] lg:rotate-180 ${
-                  c.active
+                  collection.active
                     ? 'bg-[#E2ECE4] font-medium text-[#263C36]'
                     : 'text-[#53645A]'
                 }`}
               >
-                {c.name}
+                {collection.name}
               </li>
             ))}
           </ul>
 
           <div className="min-w-0 p-5 sm:p-10">
-            <div className="flex items-center justify-between gap-4">
-              <p className="text-xs font-medium text-[#53645A]">
-                Research question
-              </p>
-              <Chip tone="plain">Example workspace</Chip>
-            </div>
+            <p className="text-sm font-medium text-[#53645A]">
+              Research question
+            </p>
 
-            <p className="mt-4 font-serif text-[clamp(1.75rem,3.4vw,2.9rem)] leading-[1.12] tracking-[-0.015em] text-[#20342E]">
+            <p className="mt-4 font-serif text-[clamp(1.75rem,3.4vw,2.9rem)] leading-[1.12] text-[#20342E]">
               How does retrieval affect long-context reasoning?
             </p>
 
@@ -1016,16 +1084,18 @@ function Workspace() {
                 >
                   <div className="grid grid-cols-[1.75rem_minmax(0,1fr)]">
                     <span className="pt-0.5">
-                      <Cite n={paper.n} />
+                      <Citation n={paper.n} />
                     </span>
 
                     <div className="min-w-0">
                       <p className="font-serif text-lg leading-snug text-[#20342E]">
                         {paper.title}
                       </p>
+
                       <p className="mt-1 text-xs text-[#53645A]">
                         {paper.meta}
                       </p>
+
                       <p className="mt-2 text-sm leading-6 text-[#53645A]">
                         {paper.summary}
                       </p>
@@ -1038,12 +1108,14 @@ function Workspace() {
                         <Pencil size={11} aria-hidden="true" />
                         Research note
                       </p>
-                      <p className="mt-1.5 font-serif text-base leading-snug text-[#6245BD]">
+
+                      <p className="mt-1.5 font-serif text-base leading-snug text-[#20342E]">
                         Evidence selection may matter as much as context length.
                       </p>
+
                       <p className="mt-2 flex items-center gap-1 text-xs text-[#53645A]">
                         <Link2 size={12} aria-hidden="true" />
-                        Linked to <Cite n={2} />
+                        Linked to <Citation n={2} />
                       </p>
                     </div>
                   )}
@@ -1091,7 +1163,8 @@ function Workspace() {
         </div>
 
         <p className="mt-4 text-xs leading-5 text-[#53645A]">
-          An illustrative representation of the research workspace.
+          Illustrative workspace content. The papers, note and collection
+          shown here are examples, not a live account.
         </p>
       </div>
     </section>
@@ -1099,7 +1172,7 @@ function Workspace() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Features                                                            */
+/* Product capabilities                                                 */
 /* ------------------------------------------------------------------ */
 
 function Features() {
@@ -1111,34 +1184,33 @@ function Features() {
       <div className="mx-auto max-w-[1400px]">
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-8 lg:col-start-4">
-            <p className="mb-4 text-sm font-medium text-[#7555D9]">
-              A connected way to work
-            </p>
             <Heading
               id="features-title"
-              className="text-[clamp(2rem,5vw,3.75rem)]! leading-[1.08]!"
+              className="text-[clamp(2rem,5vw,3.75rem)] leading-[1.08]"
             >
-              From finding papers to developing ideas.
+              The parts of research that should stay connected.
             </Heading>
+
+            <p className="mt-5 max-w-xl text-base leading-7 text-[#53645A]">
+              Research involves more than finding a paper. It also means
+              keeping track of why you saved it, what you learned and
+              where to look next.
+            </p>
           </div>
         </div>
 
         <ol className="mt-14">
-          {features.map((feature, i) => (
+          {features.map((feature, index) => (
             <li
-              key={feature.n}
-              className={`grid gap-6 border-t border-[#D7E0D8] py-10 md:grid-cols-[5rem_minmax(0,1fr)_minmax(0,22rem)] md:gap-10 ${
-                i % 2 === 1 ? 'lg:ml-[10%]' : ''
+              key={feature.title}
+              className={`grid gap-6 border-t border-[#D7E0D8] py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:gap-10 ${
+                index % 2 === 1 ? 'lg:ml-[10%]' : ''
               }`}
             >
-              <span className="font-serif text-4xl leading-none text-[#7555D9]">
-                {feature.n}
-              </span>
-
-              <div className="max-w-xl">
+              <div className="max-w-2xl">
                 <Heading
                   as="h3"
-                  className="text-[clamp(1.5rem,2.6vw,2.2rem)]! leading-tight!"
+                  className="text-[clamp(1.5rem,2.6vw,2.2rem)] leading-tight"
                 >
                   {feature.title}
                 </Heading>
@@ -1158,7 +1230,7 @@ function Features() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Closing                                                             */
+/* Closing                                                              */
 /* ------------------------------------------------------------------ */
 
 function Closing() {
@@ -1170,21 +1242,16 @@ function Closing() {
       <div className="mx-auto max-w-[1400px]">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="mb-5 text-sm font-medium text-[#B8D7C5]">
-              Your next question starts somewhere
-            </p>
-
             <Heading
               id="closing-title"
-              tight
-              className="max-w-5xl text-[clamp(2.5rem,7vw,6rem)]! leading-[1.02]! !text-[#F3F5EF]"
+              className="max-w-5xl text-[clamp(2.5rem,7vw,5.5rem)] leading-[1.04] !text-[#F3F5EF]"
             >
-              Give your research ideas room to grow.
+              Give your research a place to develop.
             </Heading>
 
             <p className="mt-6 max-w-xl text-base leading-7 text-[#D1DDD4]">
-              Bring your questions, explore the literature, and build
-              connections between the ideas that matter.
+              Bring your questions, explore the literature and keep
+              the ideas you develop connected to their sources.
             </p>
           </div>
 
@@ -1193,7 +1260,7 @@ function Closing() {
               to="/signup"
               className="inline-flex items-center gap-3 border border-[#B8D7C5] px-5 py-4 text-sm font-medium text-[#F3F5EF] hover:bg-[#263C36] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B8D7C5]"
             >
-              Get started
+              Create a research workspace
               <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
@@ -1204,11 +1271,12 @@ function Closing() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Footer                                                              */
+/* Footer                                                               */
 /* ------------------------------------------------------------------ */
 
 function Footer() {
-  const linkCls = `text-xs text-[#53645A] hover:text-[#7555D9] ${ease} ${focusRing}`
+  const linkClass =
+    `text-xs text-[#53645A] hover:text-[#7555D9] ${transition} ${focusRing}`
 
   const legalLinks = [
     { label: 'Privacy Policy', to: '/privacy' },
@@ -1225,14 +1293,15 @@ function Footer() {
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="space-y-3">
             <Brand />
-            <p className="max-w-xs text-xs leading-5 text-[#53645A]">
-              A research workspace for questions, sources, and ideas that
-              grow together.
+
+            <p className="max-w-xs text-sm leading-6 text-[#53645A]">
+              A workspace for research questions, academic sources
+              and the ideas that connect them.
             </p>
           </div>
 
           <div>
-            <p className="mb-3 text-xs font-medium text-[#20342E]">
+            <p className="mb-3 text-sm font-medium text-[#20342E]">
               Explore
             </p>
 
@@ -1240,22 +1309,28 @@ function Footer() {
               aria-label="Footer navigation"
               className="flex flex-wrap gap-x-5 gap-y-3"
             >
-              {navItems.map((item) => (
-                <a key={item.href} href={item.href} className={linkCls}>
+              {navigationItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={linkClass}
+                >
                   {item.label}
                 </a>
               ))}
-              <Link to="/login" className={linkCls}>
+
+              <Link to="/login" className={linkClass}>
                 Log in
               </Link>
-              <Link to="/signup" className={linkCls}>
-                Get started
+
+              <Link to="/signup" className={linkClass}>
+                Create an account
               </Link>
             </nav>
           </div>
 
           <div>
-            <p className="mb-3 text-xs font-medium text-[#20342E]">
+            <p className="mb-3 text-sm font-medium text-[#20342E]">
               Legal
             </p>
 
@@ -1264,7 +1339,11 @@ function Footer() {
               className="flex flex-col gap-3"
             >
               {legalLinks.map((item) => (
-                <Link key={item.to} to={item.to} className={linkCls}>
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={linkClass}
+                >
                   {item.label}
                 </Link>
               ))}
@@ -1278,7 +1357,7 @@ function Footer() {
           </p>
 
           <p className="text-xs text-[#53645A]">
-            Built for curious minds and persistent research.
+            Research questions, sources and ideas.
           </p>
         </div>
       </div>
@@ -1287,7 +1366,7 @@ function Footer() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Page                                                                */
+/* Page                                                                 */
 /* ------------------------------------------------------------------ */
 
 function HomePage() {
@@ -1301,8 +1380,8 @@ function HomePage() {
       className="min-h-screen overflow-x-clip bg-[#F3F5EF] text-left font-sans tracking-normal text-[#20342E] antialiased"
     >
       <SEO
-        title="Moudel AI — A Connected Research Workspace"
-        description="Explore academic research, organize papers into collections, capture insights, and develop connected ideas with Moudel AI."
+        title="Moudel AI | Research Workspace for Papers and Ideas"
+        description="Moudel is a research workspace for exploring academic papers, organizing sources into collections, capturing notes and developing connected research ideas."
         path="/"
       />
 
