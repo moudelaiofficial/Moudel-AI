@@ -38,82 +38,104 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f8f6f0] text-[#1c1b19]">
-      <header className="flex h-[72px] items-center justify-between border-b border-[#e5dfd3] px-5 sm:px-10">
-      <Link to="/" className="flex items-center gap-2.5">
-        <img
-          src="/moudel-favicon.png"
-          alt="Moudel AI logo"
-          className="h-9 w-9 object-contain"
-        />
+    <main className="min-h-screen bg-[#f6f2e8] text-[#1c1b19] antialiased">
+      {/* Header */}
+      <header className="flex h-[68px] items-center justify-between border-b border-[#d9d2bf] px-4 sm:px-8">
+        <Link
+          to="/"
+          aria-label="Moudel AI home"
+          className="inline-flex items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3f2b94]"
+        >
+          <img
+            src="/moudel-favicon.png"
+            alt="Moudel AI logo"
+            className="h-8 w-8 shrink-0 object-contain"
+          />
 
-        <span className="font-serif text-lg">
-          Moudel <span className="text-violet-600"></span>
-        </span>
-      </Link>
+          <span className="font-serif text-lg tracking-tight text-[#1c1b19]">
+            Moudel
+          </span>
+        </Link>
 
         <Link
           to="/"
-          className="flex items-center gap-2 text-sm text-[#716b61] transition hover:text-black"
+          className="inline-flex items-center gap-2 rounded-sm text-sm text-[#5f5b50] transition-colors duration-150 hover:text-[#3f2b94] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3f2b94]"
         >
-          <ArrowLeft size={16} />
+          <ArrowLeft size={15} aria-hidden="true" />
           Back to home
         </Link>
       </header>
 
-      <section className="mx-auto grid min-h-[calc(100vh-73px)] max-w-6xl items-center gap-12 px-5 py-12 md:grid-cols-[1fr_440px] md:px-10">
+      {/* Main */}
+      <section className="mx-auto grid min-h-[calc(100vh-69px)] max-w-[1400px] items-center gap-12 px-4 py-12 sm:px-8 md:grid-cols-[minmax(0,1fr)_440px] lg:gap-20 lg:px-16">
+        {/* Editorial side */}
         <div className="hidden md:block">
-          <p className="mb-6 text-xs uppercase tracking-[0.22em] text-violet-600">
+          <p className="mb-7 text-[11px] font-medium uppercase tracking-[0.16em] text-[#3f2b94]">
             Your research, right where you left it
           </p>
 
-          <h1 className="max-w-xl font-serif text-5xl leading-[1.12] tracking-tight lg:text-6xl">
+          <h1 className="max-w-xl font-serif text-5xl font-normal leading-[1.08] tracking-[-0.035em] text-[#1c1b19] lg:text-6xl">
             Return to the questions that matter.
           </h1>
 
-          <p className="mt-6 max-w-md text-base leading-7 text-[#716b61]">
+          <p className="mt-6 max-w-md text-[15px] leading-7 text-[#5f5b50]">
             Your papers, ideas, and research journey belong in one place.
             Pick up where curiosity left off.
           </p>
 
-          <div className="mt-10 space-y-4 text-sm text-[#514c44]">
-            <p>Keep your research organized by project.</p>
-            <p>Return to saved papers and notes.</p>
-            <p>Keep building your understanding over time.</p>
+          <div className="mt-12 max-w-md border-t border-[#d9d2bf]">
+            {[
+              'Keep your research organized by project.',
+              'Return to saved papers and notes.',
+              'Keep building your understanding over time.',
+            ].map((item, index) => (
+              <div
+                key={item}
+                className="flex items-center gap-4 border-b border-[#e8e2d1] py-4"
+              >
+                <span className="font-serif text-sm text-[#3f2b94]">
+                  0{index + 1}
+                </span>
+                <p className="text-sm text-[#5f5b50]">{item}</p>
+              </div>
+            ))}
           </div>
 
-          <div className="mt-16 border-t border-[#e2dccf] pt-4 text-xs text-[#8c8478]">
-            MO UDEL RESEARCH JOURNAL · EARLY DEVELOPMENT
+          <div className="mt-16 border-t border-[#d9d2bf] pt-4 text-[11px] font-medium uppercase tracking-[0.14em] text-[#5f5b50]">
+            Moudel Research Journal / Early Development
           </div>
         </div>
 
+        {/* Login form */}
         <div className="mx-auto w-full max-w-md">
-          <div className="mb-8">
-            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-[#e4ddcf] bg-white">
-              <BookOpen size={21} className="text-violet-600" />
+          <div className="mb-9">
+            <div className="mb-7 flex h-11 w-11 items-center justify-center border border-[#d9d2bf] bg-[#faf8f3]">
+              <BookOpen size={20} className="text-[#3f2b94]" aria-hidden="true" />
             </div>
 
-            <p className="mb-3 text-xs uppercase tracking-[0.18em] text-violet-600">
+            <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.16em] text-[#3f2b94]">
               Welcome back
             </p>
 
-            <h2 className="font-serif text-4xl tracking-tight">
+            <h2 className="font-serif text-4xl font-normal leading-[1.1] tracking-[-0.025em] text-[#1c1b19]">
               Continue your inquiry.
             </h2>
 
-            <p className="mt-3 text-sm leading-6 text-[#716b61]">
+            <p className="mt-3 text-sm leading-6 text-[#5f5b50]">
               Log in to return to your research space.
             </p>
           </div>
 
-          <form className="space-y-5" onSubmit={handleLogin}>
+          <form className="space-y-7" onSubmit={handleLogin}>
+            {/* Email */}
             <div>
               <label
                 htmlFor="login-email"
-                className="mb-2 block text-sm font-medium"
+                className="mb-2 block text-[13px] font-medium text-[#1c1b19]"
               >
                 Email address
               </label>
+
               <input
                 id="login-email"
                 type="email"
@@ -122,14 +144,15 @@ export default function LoginPage() {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="you@example.com"
-                className="h-12 w-full rounded-lg border border-[#ded7ca] bg-white px-4 text-sm outline-none transition placeholder:text-[#aaa296] focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                className="h-12 w-full rounded-none border-0 border-b border-[#d9d2bf] bg-transparent px-0 text-[15px] text-[#1c1b19] outline-none transition-colors duration-150 placeholder:text-[#8a8573] focus:border-[#3f2b94] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3f2b94]"
               />
             </div>
 
+            {/* Password */}
             <div>
               <label
                 htmlFor="login-password"
-                className="mb-2 block text-sm font-medium"
+                className="mb-2 block text-[13px] font-medium text-[#1c1b19]"
               >
                 Password
               </label>
@@ -143,44 +166,50 @@ export default function LoginPage() {
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="Enter your password"
-                  className="h-12 w-full rounded-lg border border-[#ded7ca] bg-white px-4 pr-12 text-sm outline-none transition placeholder:text-[#aaa296] focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                  className="h-12 w-full rounded-none border-0 border-b border-[#d9d2bf] bg-transparent px-0 pr-12 text-[15px] text-[#1c1b19] outline-none transition-colors duration-150 placeholder:text-[#8a8573] focus:border-[#3f2b94] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3f2b94]"
                 />
 
                 <button
                   type="button"
                   onClick={() => setShowPassword((visible) => !visible)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-[#8c8478] hover:text-black"
+                  className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-[#5f5b50] transition-colors hover:text-[#3f2b94] focus-visible:outline-2 focus-visible:outline-[#3f2b94]"
                 >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  {showPassword ? (
+                    <EyeOff size={18} aria-hidden="true" />
+                  ) : (
+                    <Eye size={18} aria-hidden="true" />
+                  )}
                 </button>
               </div>
             </div>
 
+            {/* Error */}
             {error && (
               <p
                 role="alert"
-                className="rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700"
+                className="border border-[#d9a7a0] bg-[#fff8f5] px-4 py-3 text-sm leading-6 text-[#9b352b]"
               >
                 {error}
               </p>
             )}
 
+            {/* Submit */}
             <button
               type="submit"
               disabled={loading}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1c1b19] px-5 text-sm font-medium text-white transition hover:bg-violet-700 focus:outline-none focus:ring-2 focus:ring-violet-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-[4px] bg-[#1c1b19] px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#3f2b94] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3f2b94] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? 'Logging in…' : 'Log in'}
-              {!loading && <ArrowRight size={16} />}
+              {!loading && <ArrowRight size={16} aria-hidden="true" />}
             </button>
           </form>
 
-          <p className="mt-7 text-center text-sm text-[#716b61]">
+          <p className="mt-8 text-center text-sm text-[#5f5b50]">
             New to Moudel AI?{' '}
             <Link
               to="/signup"
-              className="font-medium text-violet-700 underline-offset-4 hover:underline"
+              className="font-medium text-[#3f2b94] underline decoration-[#3f2b94]/40 underline-offset-4 transition-colors hover:decoration-[#3f2b94] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3f2b94]"
             >
               Create an account
             </Link>

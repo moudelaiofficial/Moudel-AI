@@ -33,24 +33,26 @@ export default function ConsentPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f8f6f0] px-5 py-12 text-[#1c1b19]">
-      <section className="w-full max-w-xl rounded-2xl border border-[#e4ddcf] bg-white p-7 shadow-sm sm:p-10">
-        <p className="mb-3 text-xs uppercase tracking-[0.18em] text-violet-600">
+    <main className="flex min-h-screen items-center justify-center bg-[#F6F2E8] px-5 py-12 text-[#1C1B19]">
+      <section className="w-full max-w-xl border border-[#D9D2BF] bg-[#FAF8F3] p-7 sm:p-10">
+        <p className="mb-5 text-xs font-medium tracking-[0.12em] text-[#3F2B94]">
           Updated legal agreement
         </p>
 
-        <h1 className="font-serif text-4xl tracking-tight">
+        <h1 className="max-w-lg font-serif text-4xl leading-[1.12] tracking-tight text-[#1C1B19] sm:text-5xl">
           A quick review before continuing.
         </h1>
 
-        <p className="mt-4 text-sm leading-7 text-[#716b61]">
+        <p className="mt-6 text-base leading-8 text-[#5F5B50]">
           Our Terms & Conditions have been updated. Please review the latest
           version before returning to your research workspace.
         </p>
 
-        <div className="mt-6 rounded-xl border border-[#e9e3d8] bg-[#faf9f6] p-5">
-          <p className="text-sm font-medium">Current Terms version</p>
-          <p className="mt-1 text-sm text-[#716b61]">
+        <div className="mt-9 border-y border-[#D9D2BF] py-6">
+          <p className="text-sm font-medium text-[#1C1B19]">
+            Current Terms version
+          </p>
+          <p className="mt-2 text-sm leading-6 text-[#5F5B50]">
             {LEGAL_VERSIONS.terms}
           </p>
 
@@ -58,26 +60,30 @@ export default function ConsentPage() {
             to="/terms"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-block text-sm text-violet-700 underline underline-offset-2"
+            className="mt-4 inline-block text-sm font-medium text-[#3F2B94] underline decoration-[#3F2B94]/30 underline-offset-4 transition-colors hover:decoration-[#3F2B94]"
           >
             Read Terms & Conditions
           </Link>
 
-          <p className="mt-4 text-xs leading-5 text-[#716b61]">
+          <p className="mt-5 text-sm leading-7 text-[#5F5B50]">
             You can also review our{' '}
-            <Link to="/privacy" target="_blank" className="text-violet-700 underline">
+            <Link
+              to="/privacy"
+              target="_blank"
+              className="font-medium text-[#3F2B94] underline decoration-[#3F2B94]/30 underline-offset-4 transition-colors hover:decoration-[#3F2B94]"
+            >
               Privacy Policy
             </Link>.
           </p>
         </div>
 
-        <form onSubmit={handleAccept} className="mt-6 space-y-5">
-          <label className="flex cursor-pointer items-start gap-3 text-sm leading-6 text-[#514c44]">
+        <form onSubmit={handleAccept} className="mt-8 space-y-6">
+          <label className="flex cursor-pointer items-start gap-3 text-sm leading-7 text-[#5F5B50]">
             <input
               type="checkbox"
               checked={accepted}
               onChange={(event) => setAccepted(event.target.checked)}
-              className="mt-1 h-4 w-4 shrink-0 accent-violet-600"
+              className="mt-1.5 h-4 w-4 shrink-0 accent-[#3F2B94]"
               required
             />
             <span>
@@ -86,7 +92,10 @@ export default function ConsentPage() {
           </label>
 
           {error && (
-            <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+            <p
+              role="alert"
+              className="border border-red-200 bg-red-50 p-3 text-sm leading-6 text-red-700"
+            >
               {error}
             </p>
           )}
@@ -94,7 +103,7 @@ export default function ConsentPage() {
           <button
             type="submit"
             disabled={!accepted || loading}
-            className="h-12 w-full rounded-full bg-[#1c1b19] text-sm font-medium text-white transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex h-12 w-full items-center justify-center bg-[#1C1B19] px-5 text-sm font-medium text-[#FFFDF8] transition-colors hover:bg-[#3F2B94] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? 'Saving acceptance…' : 'Accept and continue'}
           </button>

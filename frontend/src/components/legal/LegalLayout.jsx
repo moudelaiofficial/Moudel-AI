@@ -17,37 +17,40 @@ export default function LegalLayout({
   children,
 }) {
   return (
-    <main className="min-h-screen bg-[#f6f2e8] text-[#1c1b19]">
-      <header className="border-b border-[#ded8ca]">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-          <Link to="/" className="font-serif text-2xl">
+    <main className="min-h-screen bg-[#F6F2E8] text-[#1C1B19]">
+      <header className="border-b border-[#D9D2BF]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 md:px-8">
+          <Link
+            to="/"
+            className="font-serif text-2xl tracking-tight text-[#1C1B19] transition-colors hover:text-[#3F2B94]"
+          >
             Moudel
           </Link>
 
           <Link
             to="/"
-            className="text-sm text-[#5f5b50] transition hover:text-[#7869a6]"
+            className="text-sm text-[#5F5B50] underline-offset-4 transition-colors hover:text-[#3F2B94] hover:underline"
           >
             Back to home
           </Link>
         </div>
       </header>
 
-      <div className="mx-auto max-w-4xl px-6 py-16">
-        <div className="mb-12 border-b border-[#ded8ca] pb-10">
-          <p className="mb-4 text-xs uppercase tracking-[0.2em] text-[#7869a6]">
+      <div className="mx-auto max-w-4xl px-6 py-14 md:px-8 md:py-20">
+        <div className="mb-12 border-b border-[#D9D2BF] pb-10 md:mb-14 md:pb-12">
+          <p className="mb-5 text-xs font-medium tracking-[0.12em] text-[#3F2B94]">
             Moudel AI / Legal
           </p>
 
-          <h1 className="font-serif text-4xl leading-tight md:text-5xl">
+          <h1 className="font-serif text-4xl leading-[1.12] tracking-tight text-[#1C1B19] md:text-5xl">
             {title}
           </h1>
 
-          <p className="mt-5 max-w-2xl text-sm leading-7 text-[#5f5b50]">
+          <p className="mt-6 max-w-2xl text-base leading-8 text-[#5F5B50]">
             {description}
           </p>
 
-          <p className="mt-6 text-xs text-[#8a8579]">
+          <p className="mt-7 text-xs leading-5 text-[#8A8573]">
             Last updated: {lastUpdated}
           </p>
         </div>
@@ -56,22 +59,24 @@ export default function LegalLayout({
           {children}
         </article>
 
-        <div className="mt-20 border-t border-[#ded8ca] pt-8">
-          <h2 className="mb-5 font-serif text-xl">Other legal information</h2>
+        <div className="mt-20 border-t border-[#D9D2BF] pt-9 md:mt-24">
+          <h2 className="mb-6 font-serif text-xl tracking-tight text-[#1C1B19]">
+            Other legal information
+          </h2>
 
-          <nav className="flex flex-wrap gap-x-6 gap-y-4">
+          <nav className="flex flex-wrap gap-x-7 gap-y-4">
             {legalLinks.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
-                className="text-sm text-[#716b60] transition hover:text-[#7869a6]"
+                className="text-sm text-[#5F5B50] underline-offset-4 transition-colors hover:text-[#3F2B94] hover:underline"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <p className="mt-10 text-xs leading-6 text-[#8a8579]">
+          <p className="mt-10 text-xs leading-6 text-[#8A8573]">
             © {new Date().getFullYear()} Moudel AI. All rights reserved.
           </p>
         </div>
