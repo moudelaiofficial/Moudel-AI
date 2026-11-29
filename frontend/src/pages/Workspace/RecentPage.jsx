@@ -198,46 +198,45 @@ export default function RecentPage() {
     clearMutation.mutate()
   }
 
-    function handleRevisit(activity) {
+  function handleRevisit(activity) {
     const paperUrl =
-        activity.paper?.paper_url ||
-        activity.metadata?.pdf_url ||
-        activity.metadata?.paper_url
+      activity.paper?.paper_url ||
+      activity.metadata?.pdf_url ||
+      activity.metadata?.paper_url
 
     if (paperUrl) {
-        window.open(
+      window.open(
         paperUrl,
         '_blank',
         'noopener,noreferrer'
-        )
-        return
+      )
+      return
     }
 
     navigate('/workspace/discover', {
-        state: {
+      state: {
         searchQuery: getActivityTitle(activity),
-        },
+      },
     })
-    }
+  }
 
   return (
     <div className="mx-auto max-w-[1200px] px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
 
       {/* INTRO */}
       <section>
-        <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8a8573]">
-          <History size={13} className="text-[#7153c9]" />
+        <div className="flex items-center gap-2 text-sm font-medium text-[#53645A]">
+          <History size={15} className="text-[#7555D9]" />
           Research activity
         </div>
 
         <div className="mt-5 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
-            <h1 className="font-serif text-4xl tracking-tight sm:text-5xl">
-              Pick up where
-              <span className="text-[#7153c9]"> you left off.</span>
+            <h1 className="max-w-3xl font-serif text-4xl tracking-tight text-[#20342E] sm:text-5xl">
+              Pick up where you left off.
             </h1>
 
-            <p className="mt-4 max-w-lg text-sm leading-7 text-[#716b61]">
+            <p className="mt-4 max-w-lg text-sm leading-7 text-[#53645A]">
               Your recently explored research, all in one place.
               Continue reading and reconnect with ideas.
             </p>
@@ -248,7 +247,7 @@ export default function RecentPage() {
               type="button"
               onClick={handleClearHistory}
               disabled={clearMutation.isPending}
-              className="inline-flex items-center gap-2 text-xs text-[#8a8573] transition hover:text-red-600 disabled:opacity-50"
+              className="inline-flex items-center gap-2 text-xs font-medium text-[#718077] transition-colors hover:text-red-600 focus-visible:outline-2 focus-visible:outline-[#7555D9] disabled:opacity-50"
             >
               <Trash2 size={14} />
               {clearMutation.isPending
@@ -261,36 +260,36 @@ export default function RecentPage() {
 
       {/* ACTIVITY SUMMARY */}
       <section className="mt-10 grid gap-3 sm:grid-cols-2">
-        <div className="border border-[#d9d2bf] bg-[#fffdf8] p-5">
+        <div className="border border-[#D7E0D8] bg-white p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#716b61]">
+            <span className="text-sm text-[#53645A]">
               Recently explored
             </span>
-            <Clock3 size={17} className="text-[#7153c9]" />
+            <Clock3 size={17} className="text-[#7555D9]" />
           </div>
 
-          <p className="mt-5 font-serif text-3xl">
+          <p className="mt-5 font-serif text-3xl tabular-nums text-[#20342E]">
             {recentlyExploredCount}
           </p>
 
-          <p className="mt-1 text-[11px] text-[#8a8573]">
+          <p className="mt-1 text-xs text-[#718077]">
             Unique research papers viewed
           </p>
         </div>
 
-        <div className="border border-[#d9d2bf] bg-[#fffdf8] p-5">
+        <div className="border border-[#D7E0D8] bg-white p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#716b61]">
+            <span className="text-sm text-[#53645A]">
               Your activity
             </span>
-            <BookOpen size={17} className="text-[#7153c9]" />
+            <BookOpen size={17} className="text-[#7555D9]" />
           </div>
 
-          <p className="mt-5 font-serif text-3xl">
+          <p className="mt-5 font-serif text-3xl tabular-nums text-[#20342E]">
             {activities.length}
           </p>
 
-          <p className="mt-1 text-[11px] text-[#8a8573]">
+          <p className="mt-1 text-xs text-[#718077]">
             Recorded research activities
           </p>
         </div>
@@ -298,20 +297,20 @@ export default function RecentPage() {
 
       {/* HISTORY */}
       <section className="mt-14">
-        <div className="flex flex-col justify-between gap-5 border-b border-[#d9d2bf] pb-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-5 border-b border-[#D7E0D8] pb-5 sm:flex-row sm:items-center">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8a8573]">
+            <p className="text-sm font-medium text-[#53645A]">
               Your timeline
             </p>
 
-            <h2 className="mt-2 font-serif text-2xl">
+            <h2 className="mt-2 font-serif text-2xl text-[#20342E]">
               Recent activity
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-2 border border-[#d9d2bf] bg-[#fffdf8] px-3 py-2.5">
-              <Search size={15} className="text-[#8a8573]" />
+            <div className="flex items-center gap-2 border border-[#D7E0D8] bg-white px-3 py-2.5 transition-colors focus-within:border-[#7555D9]">
+              <Search size={15} className="text-[#718077]" />
 
               <input
                 type="search"
@@ -320,7 +319,7 @@ export default function RecentPage() {
                   setSearchQuery(event.target.value)
                 }
                 placeholder="Search history..."
-                className="w-36 bg-transparent text-xs outline-none placeholder:text-[#aaa296]"
+                className="w-36 bg-transparent text-xs text-[#20342E] outline-none placeholder:text-[#89968C]"
               />
             </div>
 
@@ -329,7 +328,7 @@ export default function RecentPage() {
               onChange={(event) =>
                 setTimeFilter(event.target.value)
               }
-              className="border border-[#d9d2bf] bg-[#fffdf8] px-3 py-2.5 text-xs outline-none"
+              className="border border-[#D7E0D8] bg-white px-3 py-2.5 text-xs text-[#20342E] outline-none focus:border-[#7555D9]"
             >
               <option>All activity</option>
               <option>Today</option>
@@ -352,10 +351,10 @@ export default function RecentPage() {
           <div className="py-20 text-center">
             <RefreshCw
               size={24}
-              className="mx-auto animate-spin text-[#7153c9]"
+              className="mx-auto animate-spin text-[#7555D9]"
             />
 
-            <p className="mt-4 text-sm text-[#8a8573]">
+            <p className="mt-4 text-sm text-[#53645A]">
               Loading your research activity...
             </p>
           </div>
@@ -364,18 +363,18 @@ export default function RecentPage() {
         {/* FETCH ERROR */}
         {isError && (
           <div className="py-16 text-center">
-            <h3 className="font-serif text-2xl">
+            <h3 className="font-serif text-2xl text-[#20342E]">
               Couldn't load your activity.
             </h3>
 
-            <p className="mt-3 text-sm text-[#8a8573]">
+            <p className="mt-3 text-sm text-[#53645A]">
               {error?.message}
             </p>
 
             <button
               type="button"
               onClick={() => refetch()}
-              className="mt-6 inline-flex items-center gap-2 bg-[#1c1b19] px-4 py-2.5 text-xs text-white hover:bg-[#45377b]"
+              className="mt-6 inline-flex items-center gap-2 bg-[#142D29] px-4 py-2.5 text-xs font-medium text-[#F3F5EF] transition-colors hover:bg-[#263C36]"
             >
               <RefreshCw size={13} />
               Try again
@@ -385,7 +384,7 @@ export default function RecentPage() {
 
         {/* ACTIVITY LIST */}
         {!isPending && !isError && filteredActivities.length > 0 && (
-          <div className="divide-y divide-[#d9d2bf]">
+          <div className="divide-y divide-[#D7E0D8]">
             {filteredActivities.map((activity) => {
               const ActivityIcon = getActivityIcon(
                 activity.activity_type
@@ -400,26 +399,26 @@ export default function RecentPage() {
                   className="flex flex-col justify-between gap-4 py-6 sm:flex-row sm:items-center"
                 >
                   <div className="flex min-w-0 gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#eee9df] text-[#7153c9]">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#EAF0E9] text-[#263C36]">
                       <ActivityIcon size={19} />
                     </div>
 
                     <div className="min-w-0">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7153c9]">
+                      <p className="text-xs font-medium text-[#7555D9]">
                         {getActivityLabel(activity.activity_type)}
                       </p>
 
-                      <h3 className="mt-1 font-serif text-lg">
+                      <h3 className="mt-1 break-words font-serif text-lg text-[#20342E]">
                         {title}
                       </h3>
 
                       {authors && (
-                        <p className="mt-1 text-xs text-[#8a8573]">
+                        <p className="mt-1 text-sm text-[#53645A]">
                           {authors}
                         </p>
                       )}
 
-                      <p className="mt-2 text-[11px] text-[#8a8573]">
+                      <p className="mt-2 text-xs text-[#718077]">
                         {formatActivityDate(activity.created_at)}
                       </p>
                     </div>
@@ -430,7 +429,7 @@ export default function RecentPage() {
                       <button
                         type="button"
                         onClick={() => handleRevisit(activity)}
-                        className="inline-flex shrink-0 items-center gap-2 text-xs font-medium text-[#7153c9] hover:text-[#5037a5]"
+                        className="inline-flex shrink-0 items-center gap-2 text-xs font-medium text-[#7555D9] transition-colors hover:text-[#5C40AD]"
                       >
                         Revisit
                         <ArrowRight size={14} />
@@ -445,7 +444,7 @@ export default function RecentPage() {
                           state: { searchQuery: title },
                         })
                       }
-                      className="inline-flex shrink-0 items-center gap-2 text-xs font-medium text-[#7153c9] hover:text-[#5037a5]"
+                      className="inline-flex shrink-0 items-center gap-2 text-xs font-medium text-[#7555D9] transition-colors hover:text-[#5C40AD]"
                     >
                       Search again
                       <ArrowRight size={14} />
@@ -462,17 +461,17 @@ export default function RecentPage() {
           !isError &&
           filteredActivities.length === 0 && (
             <div className="py-20 text-center">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#ece7db]">
-                <Clock3 size={26} className="text-[#7153c9]" />
+              <div className="mx-auto flex h-16 w-16 items-center justify-center bg-[#EAF0E9] text-[#263C36]">
+                <Clock3 size={26} />
               </div>
 
-              <h3 className="mt-6 font-serif text-2xl">
+              <h3 className="mt-6 font-serif text-2xl text-[#20342E]">
                 {searchQuery || timeFilter !== 'All activity'
                   ? 'No matching activity.'
                   : 'Your research journey starts here.'}
               </h3>
 
-              <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-[#8a8573]">
+              <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-[#53645A]">
                 {searchQuery || timeFilter !== 'All activity'
                   ? 'Try changing your search or time filter.'
                   : 'Papers you explore, searches you perform, and papers you save will appear here.'}
@@ -482,7 +481,7 @@ export default function RecentPage() {
                 <button
                   type="button"
                   onClick={() => navigate('/workspace/discover')}
-                  className="mt-7 inline-flex items-center gap-2 bg-[#7153c9] px-5 py-3 text-xs font-medium text-white transition hover:bg-[#5c40ad]"
+                  className="mt-7 inline-flex items-center gap-2 bg-[#142D29] px-5 py-3 text-sm font-medium text-[#F3F5EF] transition-colors hover:bg-[#263C36]"
                 >
                   Discover research
                   <ArrowRight size={15} />

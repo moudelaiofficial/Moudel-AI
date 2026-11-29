@@ -5,7 +5,7 @@ import WorkspaceHeader from './WorkspaceHeader.jsx'
 
 export default function WorkspaceLayout() {
   return (
-    <div className="flex min-h-screen bg-[#f6f2e8] text-[#1c1b19]">
+    <div className="flex min-h-screen bg-[#F3F5EF] text-[#20342E]">
       <Sidebar />
 
       <div className="flex min-w-0 flex-1 flex-col">

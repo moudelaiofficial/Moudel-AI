@@ -138,16 +138,16 @@ export default function CollectionsPage() {
       {/* PAGE INTRO */}
       <section className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <div>
-          <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8a8573]">
-            <FolderOpen size={13} className="text-[#7153c9]" />
+          <div className="flex items-center gap-2 text-xs font-medium text-[#53645A]">
+            <FolderOpen size={15} className="text-[#7555D9]" />
             Research organization
           </div>
 
-          <h1 className="mt-5 font-serif text-4xl tracking-tight sm:text-5xl">
+          <h1 className="mt-5 font-serif text-4xl tracking-tight text-[#20342E] sm:text-5xl">
             Your collections.
           </h1>
 
-          <p className="mt-4 max-w-lg text-sm leading-7 text-[#716b61]">
+          <p className="mt-4 max-w-lg text-sm leading-7 text-[#53645A]">
             Bring related research together. Create dedicated spaces
             for topics, projects, and ideas worth exploring.
           </p>
@@ -156,30 +156,32 @@ export default function CollectionsPage() {
         <button
           type="button"
           onClick={() => setShowCreateModal(true)}
-          className="inline-flex items-center justify-center gap-2 bg-[#7153c9] px-5 py-3 text-xs font-medium text-white transition hover:bg-[#5c40ad]"
+          className="inline-flex items-center justify-center gap-2 bg-[#142D29] px-5 py-3 text-sm font-medium text-[#F3F5EF] transition-colors hover:bg-[#263C36] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7555D9]"
         >
-          <Plus size={15} />
+          <Plus size={16} />
           New collection
         </button>
       </section>
 
       {/* COLLECTION SUMMARY */}
-      <section className="mt-10 flex flex-wrap items-center justify-between gap-4 border-y border-[#d9d2bf] py-5">
+      <section className="mt-10 flex flex-wrap items-center justify-between gap-5 border-y border-[#D7E0D8] py-5">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8a8573]">
+          <p className="text-xs font-medium text-[#53645A]">
             Total collections
           </p>
-          <p className="mt-1 font-serif text-3xl">{collections.length}</p>
+          <p className="mt-1 font-serif text-3xl tabular-nums text-[#20342E]">
+            {collections.length}
+          </p>
         </div>
 
-        <div className="flex w-full items-center gap-2 border border-[#d9d2bf] bg-[#fffdf8] px-3 py-3 sm:w-64">
-          <Search size={15} className="text-[#8a8573]" />
+        <div className="flex w-full items-center gap-3 border border-[#D7E0D8] bg-white px-3 py-3 transition-colors focus-within:border-[#7555D9] sm:w-64">
+          <Search size={16} className="shrink-0 text-[#718077]" />
           <input
             type="search"
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
             placeholder="Search collections..."
-            className="w-full bg-transparent text-xs outline-none placeholder:text-[#aaa296]"
+            className="w-full bg-transparent text-sm text-[#20342E] outline-none placeholder:text-[#89968C]"
           />
         </div>
       </section>
@@ -190,26 +192,26 @@ export default function CollectionsPage() {
         {/* Loading */}
         {isLoading ? (
           <div className="py-20 text-center">
-            <p className="text-sm text-[#8a8573]">
+            <p className="text-sm text-[#53645A]">
               Loading your collections...
             </p>
           </div>
 
         ) : isError ? (
           /* Fetch error */
-          <div className="py-20 text-center">
-            <h2 className="font-serif text-2xl">
+          <div className="border border-[#D7E0D8] bg-white px-6 py-20 text-center">
+            <h2 className="font-serif text-2xl text-[#20342E]">
               Unable to load collections.
             </h2>
 
-            <p className="mt-3 text-sm text-[#8a8573]">
+            <p className="mt-3 text-sm text-[#53645A]">
               Something went wrong while fetching your research collections.
             </p>
 
             <button
               type="button"
               onClick={() => refetch()}
-              className="mt-6 border border-[#7153c9] px-5 py-3 text-xs font-medium text-[#7153c9] transition hover:bg-[#7153c9] hover:text-white"
+              className="mt-6 border border-[#263C36] px-5 py-3 text-sm font-medium text-[#263C36] transition-colors hover:bg-[#263C36] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7555D9]"
             >
               Try again
             </button>
@@ -220,11 +222,11 @@ export default function CollectionsPage() {
             {filteredCollections.map((collection) => (
               <article
                 key={collection.id}
-                className="group border border-[#d9d2bf] bg-[#fffdf8] p-6 transition hover:border-[#a99bd2]"
+                className="group border border-[#D7E0D8] bg-white p-6 transition-colors hover:border-[#B8D7C5]"
               >
                 <div className="flex items-start justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center bg-[#eee9df] text-[#7153c9]">
-                    <FolderOpen size={21} />
+                  <div className="flex h-11 w-11 items-center justify-center bg-[#EAF0E9] text-[#263C36]">
+                    <FolderOpen size={21} strokeWidth={1.7} />
                   </div>
 
                   <button
@@ -236,26 +238,26 @@ export default function CollectionsPage() {
                     }
                     aria-label={`Delete ${collection.name}`}
                     title="Delete collection"
-                    className="p-2 text-[#8a8573] transition hover:bg-[#eee9df] hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="p-2 text-[#718077] transition-colors hover:bg-[#F3F5EF] hover:text-red-600 focus-visible:outline-2 focus-visible:outline-[#7555D9] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <MoreHorizontal size={19} />
                   </button>
                 </div>
 
-                <h2 className="mt-6 font-serif text-xl">
+                <h2 className="mt-6 break-words font-serif text-xl text-[#20342E]">
                   {collection.name}
                 </h2>
 
-                <p className="mt-2 min-h-10 text-xs leading-6 text-[#8a8573]">
+                <p className="mt-2 min-h-10 break-words text-sm leading-6 text-[#53645A]">
                   {collection.description || 'No description added.'}
                 </p>
 
-                <div className="mt-6 flex items-center justify-between border-t border-[#e5dfd2] pt-4">
-                  <span className="text-[11px] text-[#8a8573]">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#D7E0D8] pt-4">
+                  <span className="text-xs text-[#53645A]">
                     {collection.paperCount} papers
                   </span>
 
-                  <span className="text-[10px] text-[#8a8573]">
+                  <span className="text-xs text-[#718077]">
                     Created {new Date(collection.createdAt).toLocaleDateString()}
                   </span>
                 </div>
@@ -265,17 +267,17 @@ export default function CollectionsPage() {
         ) : (
           /* Empty state */
           <div className="py-20 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#ece7db]">
-              <FolderPlus size={27} className="text-[#7153c9]" />
+            <div className="mx-auto flex h-16 w-16 items-center justify-center bg-[#EAF0E9] text-[#263C36]">
+              <FolderPlus size={27} strokeWidth={1.5} />
             </div>
 
-            <h2 className="mt-6 font-serif text-2xl">
+            <h2 className="mt-6 font-serif text-2xl text-[#20342E]">
               {searchQuery
                 ? 'No collections found.'
                 : 'Make space for your ideas.'}
             </h2>
 
-            <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-[#8a8573]">
+            <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-[#53645A]">
               {searchQuery
                 ? 'Try searching with a different collection name.'
                 : 'Create your first collection to organize research papers by topic, project, or area of interest.'}
@@ -285,7 +287,7 @@ export default function CollectionsPage() {
               <button
                 type="button"
                 onClick={() => setShowCreateModal(true)}
-                className="mt-7 inline-flex items-center gap-2 border border-[#7153c9] px-5 py-3 text-xs font-medium text-[#7153c9] transition hover:bg-[#7153c9] hover:text-white"
+                className="mt-7 inline-flex items-center gap-2 border border-[#263C36] px-5 py-3 text-sm font-medium text-[#263C36] transition-colors hover:bg-[#263C36] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7555D9]"
               >
                 <Plus size={15} />
                 Create your first collection
@@ -302,10 +304,12 @@ export default function CollectionsPage() {
       </section>
 
       {/* DISCOVER LINK */}
-      <section className="mt-12 flex flex-col justify-between gap-4 border-t border-[#d9d2bf] pt-7 sm:flex-row sm:items-center">
+      <section className="mt-12 flex flex-col justify-between gap-4 border-t border-[#D7E0D8] pt-7 sm:flex-row sm:items-center">
         <div>
-          <h3 className="font-serif text-lg">Looking for something new?</h3>
-          <p className="mt-1 text-xs text-[#8a8573]">
+          <h3 className="font-serif text-lg text-[#20342E]">
+            Looking for something new?
+          </h3>
+          <p className="mt-1 text-sm text-[#53645A]">
             Discover research and build your personal library.
           </p>
         </div>
@@ -313,7 +317,7 @@ export default function CollectionsPage() {
         <button
           type="button"
           onClick={() => navigate('/workspace/discover')}
-          className="inline-flex items-center gap-2 text-xs font-medium text-[#7153c9] hover:text-[#5037a5]"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#7555D9] transition-colors hover:text-[#5C40AD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7555D9]"
         >
           Explore research <ArrowRight size={15} />
         </button>
@@ -322,7 +326,7 @@ export default function CollectionsPage() {
       {/* CREATE COLLECTION MODAL */}
       {showCreateModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1c1b19]/40 px-4 py-8"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#142D29]/55 px-4 py-8"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
               closeCreateModal()
@@ -333,16 +337,16 @@ export default function CollectionsPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="create-collection-title"
-            className="w-full max-w-md border border-[#d9d2bf] bg-[#fffdf8] p-6 shadow-xl sm:p-8"
+            className="w-full max-w-md border border-[#D7E0D8] bg-[#F3F5EF] p-6 sm:p-8"
           >
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8a8573]">
+                <p className="text-xs font-medium text-[#53645A]">
                   Organize your research
                 </p>
                 <h2
                   id="create-collection-title"
-                  className="mt-2 font-serif text-2xl"
+                  className="mt-2 font-serif text-2xl text-[#20342E]"
                 >
                   New collection
                 </h2>
@@ -353,7 +357,7 @@ export default function CollectionsPage() {
                 onClick={closeCreateModal}
                 disabled={createMutation.isPending}
                 aria-label="Close modal"
-                className="p-2 text-[#8a8573] hover:bg-[#eee9df] disabled:opacity-40"
+                className="p-2 text-[#53645A] transition-colors hover:bg-[#EAF0E9] hover:text-[#20342E] focus-visible:outline-2 focus-visible:outline-[#7555D9] disabled:opacity-40"
               >
                 <X size={18} />
               </button>
@@ -363,7 +367,7 @@ export default function CollectionsPage() {
               <div>
                 <label
                   htmlFor="collection-name"
-                  className="mb-2 block text-xs font-medium"
+                  className="mb-2 block text-sm font-medium text-[#20342E]"
                 >
                   Collection name
                 </label>
@@ -379,16 +383,19 @@ export default function CollectionsPage() {
                     setError('')
                   }}
                   placeholder="e.g. Artificial Intelligence"
-                  className="w-full border border-[#d9d2bf] bg-transparent px-4 py-3 text-sm outline-none transition focus:border-[#7153c9]"
+                  className="w-full border border-[#D7E0D8] bg-white px-4 py-3 text-sm text-[#20342E] outline-none transition-colors placeholder:text-[#89968C] focus:border-[#7555D9]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="collection-description"
-                  className="mb-2 block text-xs font-medium"
+                  className="mb-2 block text-sm font-medium text-[#20342E]"
                 >
-                  Description <span className="font-normal text-[#aaa296]">(optional)</span>
+                  Description{' '}
+                  <span className="font-normal text-[#718077]">
+                    (optional)
+                  </span>
                 </label>
 
                 <textarea
@@ -398,7 +405,7 @@ export default function CollectionsPage() {
                   value={collectionDescription}
                   onChange={(event) => setCollectionDescription(event.target.value)}
                   placeholder="What is this collection about?"
-                  className="w-full resize-none border border-[#d9d2bf] bg-transparent px-4 py-3 text-sm outline-none transition focus:border-[#7153c9]"
+                  className="w-full resize-none border border-[#D7E0D8] bg-white px-4 py-3 text-sm text-[#20342E] outline-none transition-colors placeholder:text-[#89968C] focus:border-[#7555D9]"
                 />
               </div>
 
@@ -408,12 +415,12 @@ export default function CollectionsPage() {
                 </p>
               )}
 
-              <div className="flex justify-end gap-3 pt-2">
+              <div className="flex justify-end gap-3 border-t border-[#D7E0D8] pt-5">
                 <button
                   type="button"
                   onClick={closeCreateModal}
                   disabled={createMutation.isPending}
-                  className="px-4 py-3 text-xs text-[#716b61] hover:bg-[#eee9df] disabled:opacity-40"
+                  className="px-4 py-3 text-sm text-[#53645A] transition-colors hover:bg-[#EAF0E9] disabled:opacity-40"
                 >
                   Cancel
                 </button>
@@ -421,7 +428,7 @@ export default function CollectionsPage() {
                 <button
                   type="submit"
                   disabled={createMutation.isPending}
-                  className="bg-[#7153c9] px-5 py-3 text-xs font-medium text-white transition hover:bg-[#5c40ad] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="bg-[#142D29] px-5 py-3 text-sm font-medium text-[#F3F5EF] transition-colors hover:bg-[#263C36] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7555D9] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {createMutation.isPending ? 'Creating...' : 'Create collection'}
                 </button>

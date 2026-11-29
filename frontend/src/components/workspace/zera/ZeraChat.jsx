@@ -91,34 +91,32 @@ export default function ZeraChat() {
   }
 
   return (
-    <main className="min-h-[calc(100vh-72px)] bg-[#f7f4ec] text-[#292720]">
-      {/* Editorial page heading */}
-      <div className="border-b border-[#ded7c9]">
-        <div className="mx-auto max-w-[1440px] px-5 py-8 sm:px-8 lg:px-12">
-          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <div>
-              <div className="mb-4 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#827968]">
-                <Sparkles size={13} className="text-[#8067b9]" />
-                Moudel / Research workspace
-              </div>
+    <main className="min-h-[calc(100vh-72px)] bg-[#F3F5EF] font-sans text-[#20342E]">
 
-              <h1 className="font-serif text-4xl tracking-tight sm:text-5xl">
-                Research with{' '}
-                <span className="italic text-[#7058b2]">ZERA.</span>
-              </h1>
-
-              <p className="mt-3 max-w-xl text-sm leading-7 text-[#777064]">
-                Explore literature, connect ideas and discover
-                knowledge through evidence-grounded research.
-              </p>
+      {/* Workspace heading */}
+      <div className="border-b border-[#D7E0D8] bg-[#142D29] text-[#F3F5EF]">
+        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-6 px-5 py-8 sm:px-8 lg:flex-row lg:items-end lg:px-12">
+          <div>
+            <div className="mb-4 flex items-center gap-2 text-xs font-medium text-[#B8D7C5]">
+              <Sparkles size={14} />
+              <span>Moudel / Research workspace</span>
             </div>
 
-            <div className="flex items-center gap-2 self-start border border-[#ded7c9] bg-[#fffdf8] px-3 py-2 sm:self-auto">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#8baf91]" />
-              <span className="text-[10px] font-medium uppercase tracking-[0.13em] text-[#777064]">
-                Research assistant
-              </span>
-            </div>
+            <h1 className="font-serif text-4xl font-normal tracking-tight sm:text-5xl">
+              Research with ZERA.
+            </h1>
+
+            <p className="mt-3 max-w-xl text-sm leading-7 text-[#D0DBD2]">
+              Explore literature, connect ideas and discover
+              knowledge through evidence-grounded research.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 self-start border border-[#496158] px-3 py-2 lg:self-auto">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#B8D7C5]" />
+            <span className="text-xs font-medium text-[#D0DBD2]">
+              Research assistant
+            </span>
           </div>
         </div>
       </div>
@@ -128,15 +126,15 @@ export default function ZeraChat() {
 
         {/* Main research conversation */}
         <section className="flex min-w-0 flex-col">
-          <div className="mb-6 flex items-center justify-between border-b border-[#ded7c9] pb-3">
+          <div className="mb-6 flex items-center justify-between border-b border-[#D7E0D8] pb-3">
             <div className="flex items-center gap-2">
-              <MessageSquare size={14} className="text-[#8067b9]" />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.17em] text-[#827968]">
+              <MessageSquare size={15} className="text-[#7555D9]" />
+              <span className="text-xs font-medium text-[#53645A]">
                 Research conversation
               </span>
             </div>
 
-            <span className="text-[10px] text-[#999080]">
+            <span className="text-xs text-[#718077]">
               {messages.filter((message) => message.role === 'user').length} questions
             </span>
           </div>
@@ -144,16 +142,15 @@ export default function ZeraChat() {
           {messages.length === 0 ? (
             <div className="flex-1">
               <div className="py-10 sm:py-16">
-                <p className="mb-4 text-xs italic text-[#8c8170]">
+                <p className="mb-4 text-sm text-[#718077]">
                   Your next discovery begins here.
                 </p>
 
-                <h2 className="max-w-xl font-serif text-3xl leading-tight sm:text-4xl">
-                  What would you like to
-                  <span className="italic text-[#7058b2]"> investigate?</span>
+                <h2 className="max-w-xl font-serif text-3xl font-normal leading-tight text-[#20342E] sm:text-4xl">
+                  What would you like to investigate?
                 </h2>
 
-                <p className="mt-4 max-w-lg text-sm leading-7 text-[#777064]">
+                <p className="mt-4 max-w-lg text-sm leading-7 text-[#53645A]">
                   Ask a question, explore a research direction or
                   investigate connections across different disciplines.
                 </p>
@@ -166,24 +163,27 @@ export default function ZeraChat() {
                     type="button"
                     onClick={() => handleSend(suggestion.title)}
                     disabled={loading}
-                    className="group border border-[#ded7c9] bg-[#fffdf8] p-5 text-left transition duration-200 hover:-translate-y-0.5 hover:border-[#b9a8df] hover:bg-[#f0ebf8] disabled:opacity-50"
+                    className="group border border-[#D7E0D8] bg-white p-5 text-left transition-colors hover:border-[#B8D7C5] hover:bg-[#EAF0E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7555D9] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <div className="mb-5 flex items-center justify-between">
-                      <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#958a7a]">
+                      <span className="text-xs font-medium text-[#718077]">
                         {suggestion.category}
                       </span>
 
-                      <span className="font-serif text-sm text-[#a69a89]">
+                      <span className="font-mono text-xs text-[#8A9A8F]">
                         0{index + 1}
                       </span>
                     </div>
 
-                    <p className="font-serif text-lg leading-7 text-[#39352e] transition-colors group-hover:text-[#60489f]">
+                    <p className="font-serif text-lg leading-7 text-[#20342E] transition-colors group-hover:text-[#7555D9]">
                       {suggestion.title}
                     </p>
 
                     <div className="mt-5 flex items-center justify-end">
-                      <ArrowUp size={15} className="rotate-45 text-[#8067b9] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                      <ArrowUp
+                        size={16}
+                        className="rotate-45 text-[#7555D9] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                      />
                     </div>
                   </button>
                 ))}
@@ -198,17 +198,17 @@ export default function ZeraChat() {
                   {message.role === 'assistant' && (
                     <div className="ml-0 sm:ml-5">
                       {message.research && (
-                        <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-[#ded7c9] py-3 text-[10px] uppercase tracking-[0.12em] text-[#8a8071]">
+                        <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-[#D7E0D8] py-3 text-xs text-[#718077]">
                           <span>
                             Retrieved{' '}
-                            <strong className="font-semibold text-[#57458b]">
+                            <strong className="font-medium text-[#20342E]">
                               {message.research.total_found ?? message.research.retrieved ?? 0}
                             </strong>
                           </span>
 
                           <span>
                             Analysed{' '}
-                            <strong className="font-semibold text-[#57458b]">
+                            <strong className="font-medium text-[#20342E]">
                               {message.research.analysed ?? 0}
                             </strong>
                           </span>
@@ -216,7 +216,7 @@ export default function ZeraChat() {
                           {message.research.corpus_retrieved != null && (
                             <span>
                               Corpus{' '}
-                              <strong className="font-semibold text-[#57458b]">
+                              <strong className="font-medium text-[#20342E]">
                                 {message.research.corpus_retrieved}
                               </strong>
                             </span>
@@ -225,28 +225,31 @@ export default function ZeraChat() {
                       )}
 
                       {message.sources?.length > 0 && (
-                        <details className="group overflow-hidden border border-[#ded7c9] bg-[#fffdf8]" open>
-                          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 transition hover:bg-[#f2eee5] sm:px-6">
+                        <details className="group overflow-hidden border border-[#D7E0D8] bg-white" open>
+                          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-[#F3F5EF] sm:px-6">
                             <div className="flex items-center gap-3">
-                              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eee9f8] text-[#7058b2]">
+                              <div className="flex h-9 w-9 items-center justify-center bg-[#EAF0E9] text-[#263C36]">
                                 <BookOpen size={16} />
                               </div>
 
                               <div>
-                                <h3 className="font-serif text-lg">
+                                <h3 className="font-serif text-lg text-[#20342E]">
                                   Research library
                                 </h3>
 
-                                <p className="mt-0.5 text-[10px] text-[#8a8071]">
+                                <p className="mt-0.5 text-xs text-[#718077]">
                                   {message.sources.length} supporting papers
                                 </p>
                               </div>
                             </div>
 
-                            <ArrowDown size={15} className="text-[#8a8071] transition-transform group-open:rotate-180" />
+                            <ArrowDown
+                              size={16}
+                              className="shrink-0 text-[#718077] transition-transform group-open:rotate-180"
+                            />
                           </summary>
 
-                          <div className="border-t border-[#ded7c9] px-5 sm:px-6">
+                          <div className="border-t border-[#D7E0D8] px-5 sm:px-6">
                             {message.sources.map((paper, paperIndex) => (
                               <PaperCard
                                 key={paper.id || paper.openalex_id || paperIndex}
@@ -263,9 +266,12 @@ export default function ZeraChat() {
               ))}
 
               {loading && (
-                <div className="flex items-center gap-3 border border-[#ded7c9] bg-[#fffdf8] px-5 py-4 text-sm text-[#827968]">
-                  <LoaderCircle size={17} className="animate-spin text-[#8067b9]" />
-                  <span className="font-serif italic">
+                <div className="flex items-center gap-3 border border-[#D7E0D8] bg-white px-5 py-4 text-sm text-[#53645A]">
+                  <LoaderCircle
+                    size={17}
+                    className="animate-spin text-[#7555D9]"
+                  />
+                  <span className="font-serif text-base">
                     Exploring literature and connecting research...
                   </span>
                 </div>
@@ -276,7 +282,10 @@ export default function ZeraChat() {
           )}
 
           {error && (
-            <div className="mt-5 border border-[#e4c7c1] bg-[#fbefec] px-4 py-3 text-sm text-[#9c5146]">
+            <div
+              role="alert"
+              className="mt-5 border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700"
+            >
               {error}
             </div>
           )}
@@ -284,7 +293,7 @@ export default function ZeraChat() {
           {/* Composer */}
           <form
             onSubmit={handleSubmit}
-            className="sticky bottom-0 z-10 mt-10 border border-[#d8d0c2] bg-[#fffdf8] shadow-[0_8px_28px_rgba(45,38,28,0.06)]"
+            className="sticky bottom-0 z-10 mt-10 border border-[#D7E0D8] bg-white"
           >
             <textarea
               value={input}
@@ -298,12 +307,12 @@ export default function ZeraChat() {
               placeholder="Ask a research question..."
               rows={2}
               disabled={loading}
-              className="w-full resize-none bg-transparent px-5 py-4 font-serif text-base leading-7 text-[#39352e] outline-none placeholder:italic placeholder:text-[#aaa092] disabled:opacity-50"
+              className="w-full resize-none bg-transparent px-5 py-4 font-sans text-base leading-7 text-[#20342E] outline-none placeholder:text-[#8A9A8F] disabled:opacity-50"
             />
 
-            <div className="flex items-center justify-between border-t border-[#e8e1d5] px-4 py-3">
-              <div className="flex items-center gap-2 text-[10px] text-[#958a7a]">
-                <Command size={12} />
+            <div className="flex items-center justify-between border-t border-[#D7E0D8] px-4 py-3">
+              <div className="flex items-center gap-2 text-xs text-[#718077]">
+                <Command size={13} />
                 <span>Enter to send · Shift + Enter for new line</span>
               </div>
 
@@ -311,14 +320,14 @@ export default function ZeraChat() {
                 type="submit"
                 disabled={!input.trim() || loading}
                 aria-label="Send research question"
-                className="flex h-9 w-9 items-center justify-center bg-[#292720] text-white transition hover:bg-[#7058b2] disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-9 w-9 items-center justify-center bg-[#142D29] text-[#F3F5EF] transition-colors hover:bg-[#263C36] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7555D9] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ArrowUp size={17} />
               </button>
             </div>
           </form>
 
-          <p className="mt-3 text-center text-[10px] text-[#a19889]">
+          <p className="mt-3 text-center text-xs text-[#718077]">
             ZERA generates research insights grounded in retrieved academic abstracts.
           </p>
         </section>
@@ -326,49 +335,49 @@ export default function ZeraChat() {
         {/* Contextual research panel */}
         <aside className="hidden lg:block">
           <div className="sticky top-8 space-y-7">
-            <section className="border border-[#ded7c9] bg-[#fffdf8] p-5">
+            <section className="border border-[#D7E0D8] bg-white p-5">
               <div className="mb-5 flex items-center gap-2">
-                <Library size={15} className="text-[#8067b9]" />
-                <h3 className="text-[10px] font-semibold uppercase tracking-[0.17em] text-[#827968]">
+                <Library size={15} className="text-[#7555D9]" />
+                <h3 className="text-xs font-medium text-[#53645A]">
                   Research desk
                 </h3>
               </div>
 
-              <p className="font-serif text-2xl">
+              <p className="font-serif text-2xl text-[#20342E]">
                 {messages.length === 0 ? 'An open field.' : 'Your inquiry.'}
               </p>
 
-              <p className="mt-2 text-xs leading-6 text-[#827968]">
+              <p className="mt-2 text-sm leading-6 text-[#53645A]">
                 {messages.length === 0
                   ? 'Begin with a question. ZERA will explore the literature and bring relevant research into your workspace.'
                   : 'Your conversation is exploring research through the shared literature collection.'}
               </p>
 
               <div className="mt-6 grid grid-cols-2 gap-3">
-                <div className="border-t border-[#ded7c9] pt-3">
-                  <p className="font-serif text-2xl">
+                <div className="border-t border-[#D7E0D8] pt-3">
+                  <p className="font-serif text-2xl text-[#20342E]">
                     {messages.filter((message) => message.role === 'user').length}
                   </p>
-                  <p className="mt-1 text-[9px] uppercase tracking-[0.12em] text-[#958a7a]">
+                  <p className="mt-1 text-xs text-[#718077]">
                     Questions
                   </p>
                 </div>
 
-                <div className="border-t border-[#ded7c9] pt-3">
-                  <p className="font-serif text-2xl">
+                <div className="border-t border-[#D7E0D8] pt-3">
+                  <p className="font-serif text-2xl text-[#20342E]">
                     {totalSources}
                   </p>
-                  <p className="mt-1 text-[9px] uppercase tracking-[0.12em] text-[#958a7a]">
+                  <p className="mt-1 text-xs text-[#718077]">
                     Latest sources
                   </p>
                 </div>
               </div>
             </section>
 
-            <section className="border-t border-[#ded7c9] pt-5">
+            <section className="border-t border-[#D7E0D8] pt-5">
               <div className="mb-4 flex items-center gap-2">
-                <Search size={14} className="text-[#8067b9]" />
-                <h3 className="text-[10px] font-semibold uppercase tracking-[0.17em] text-[#827968]">
+                <Search size={14} className="text-[#7555D9]" />
+                <h3 className="text-xs font-medium text-[#53645A]">
                   Explore disciplines
                 </h3>
               </div>
@@ -384,30 +393,30 @@ export default function ZeraChat() {
                 ].map((topic, index) => (
                   <div
                     key={topic}
-                    className="flex items-center justify-between border-b border-[#e6dfd3] py-3 text-sm text-[#625b50]"
+                    className="flex items-center justify-between border-b border-[#D7E0D8] py-3 text-sm text-[#53645A]"
                   >
                     <span>{topic}</span>
-                    <span className="font-serif text-xs text-[#a69a89]">
+                    <span className="font-mono text-xs text-[#8A9A8F]">
                       0{index + 1}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <p className="mt-4 text-[10px] leading-5 text-[#a19889]">
+              <p className="mt-4 text-xs leading-5 text-[#718077]">
                 Research areas are illustrative. ZERA discovers relevant
                 disciplines dynamically from your questions.
               </p>
             </section>
 
-            <section className="bg-[#ece7f5] p-5">
-              <Sparkles size={17} className="text-[#7058b2]" />
+            <section className="bg-[#EAF0E9] p-5">
+              <Sparkles size={17} className="text-[#7555D9]" />
 
-              <h3 className="mt-3 font-serif text-xl text-[#42345f]">
+              <h3 className="mt-3 font-serif text-xl text-[#20342E]">
                 Follow the evidence.
               </h3>
 
-              <p className="mt-2 text-xs leading-6 text-[#716488]">
+              <p className="mt-2 text-sm leading-6 text-[#53645A]">
                 Explore connections across papers, disciplines and
                 emerging research directions.
               </p>

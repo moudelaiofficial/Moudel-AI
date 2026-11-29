@@ -4,6 +4,12 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase.js'
 
+const focusRing =
+  'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7555D9]'
+
+const transition =
+  'transition-colors duration-150 motion-reduce:transition-none'
+
 export default function LoginPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -38,90 +44,93 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f6f2e8] text-[#1c1b19] antialiased">
-      {/* Header */}
-      <header className="flex h-[68px] items-center justify-between border-b border-[#d9d2bf] px-4 sm:px-8">
+    <main className="min-h-screen bg-[#F3F5EF] text-[#20342E] antialiased">
+      <header className="flex h-[68px] items-center justify-between border-b border-[#D7E0D8] px-4 sm:px-8">
         <Link
           to="/"
           aria-label="Moudel AI home"
-          className="inline-flex items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3f2b94]"
+          className={`inline-flex items-center gap-2.5 ${focusRing}`}
         >
           <img
             src="/moudel-favicon.png"
-            alt="Moudel AI logo"
+            alt=""
+            aria-hidden="true"
             className="h-8 w-8 shrink-0 object-contain"
           />
 
-          <span className="font-serif text-lg tracking-tight text-[#1c1b19]">
+          <span className="font-serif text-lg tracking-tight text-[#20342E]">
             Moudel
           </span>
         </Link>
 
         <Link
           to="/"
-          className="inline-flex items-center gap-2 rounded-sm text-sm text-[#5f5b50] transition-colors duration-150 hover:text-[#3f2b94] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3f2b94]"
+          className={`inline-flex items-center gap-2 text-sm text-[#53645A] hover:text-[#7555D9] ${transition} ${focusRing}`}
         >
           <ArrowLeft size={15} aria-hidden="true" />
           Back to home
         </Link>
       </header>
 
-      {/* Main */}
       <section className="mx-auto grid min-h-[calc(100vh-69px)] max-w-[1400px] items-center gap-12 px-4 py-12 sm:px-8 md:grid-cols-[minmax(0,1fr)_440px] lg:gap-20 lg:px-16">
-        {/* Editorial side */}
+        {/* Editorial introduction */}
         <div className="hidden md:block">
-          <p className="mb-7 text-[11px] font-medium uppercase tracking-[0.16em] text-[#3f2b94]">
-            Your research, right where you left it
+          <p className="mb-6 text-sm font-medium text-[#7555D9]">
+            Your research, in one place
           </p>
 
-          <h1 className="max-w-xl font-serif text-5xl font-normal leading-[1.08] tracking-[-0.035em] text-[#1c1b19] lg:text-6xl">
+          <h1 className="max-w-xl font-serif text-5xl font-normal leading-[1.08] tracking-[-0.035em] text-[#20342E] lg:text-6xl">
             Return to the questions that matter.
           </h1>
 
-          <p className="mt-6 max-w-md text-[15px] leading-7 text-[#5f5b50]">
-            Your papers, ideas, and research journey belong in one place.
-            Pick up where curiosity left off.
+          <p className="mt-6 max-w-md text-[15px] leading-7 text-[#53645A]">
+            Your research is a journey of questions, discoveries, and
+            connections. Pick up where you left off.
           </p>
 
-          <div className="mt-12 max-w-md border-t border-[#d9d2bf]">
+          <div className="mt-12 max-w-md border-t border-[#D7E0D8]">
             {[
               'Keep your research organized by project.',
               'Return to saved papers and notes.',
-              'Keep building your understanding over time.',
+              'Build on the ideas you have already explored.',
             ].map((item, index) => (
               <div
                 key={item}
-                className="flex items-center gap-4 border-b border-[#e8e2d1] py-4"
+                className="flex items-center gap-4 border-b border-[#D7E0D8] py-4"
               >
-                <span className="font-serif text-sm text-[#3f2b94]">
+                <span className="font-serif text-sm text-[#7555D9]">
                   0{index + 1}
                 </span>
-                <p className="text-sm text-[#5f5b50]">{item}</p>
+                <p className="text-sm text-[#53645A]">{item}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-16 border-t border-[#d9d2bf] pt-4 text-[11px] font-medium uppercase tracking-[0.14em] text-[#5f5b50]">
-            Moudel Research Journal / Early Development
+          <div className="mt-16 border-t border-[#D7E0D8] pt-4 text-xs text-[#53645A]">
+            A workspace for persistent research.
           </div>
         </div>
 
         {/* Login form */}
         <div className="mx-auto w-full max-w-md">
           <div className="mb-9">
-            <div className="mb-7 flex h-11 w-11 items-center justify-center border border-[#d9d2bf] bg-[#faf8f3]">
-              <BookOpen size={20} className="text-[#3f2b94]" aria-hidden="true" />
+            <div className="mb-7 flex h-11 w-11 items-center justify-center border border-[#D7E0D8] bg-[#E8EEE8]">
+              <BookOpen
+                size={20}
+                className="text-[#263C36]"
+                aria-hidden="true"
+              />
             </div>
 
-            <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.16em] text-[#3f2b94]">
+            <p className="mb-3 text-sm font-medium text-[#7555D9]">
               Welcome back
             </p>
 
-            <h2 className="font-serif text-4xl font-normal leading-[1.1] tracking-[-0.025em] text-[#1c1b19]">
-              Continue your inquiry.
+            <h2 className="font-serif text-4xl font-normal leading-[1.1] tracking-[-0.025em] text-[#20342E]">
+              Continue your research.
             </h2>
 
-            <p className="mt-3 text-sm leading-6 text-[#5f5b50]">
+            <p className="mt-3 text-sm leading-6 text-[#53645A]">
               Log in to return to your research space.
             </p>
           </div>
@@ -131,7 +140,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="login-email"
-                className="mb-2 block text-[13px] font-medium text-[#1c1b19]"
+                className="mb-2 block text-[13px] font-medium text-[#20342E]"
               >
                 Email address
               </label>
@@ -144,7 +153,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="you@example.com"
-                className="h-12 w-full rounded-none border-0 border-b border-[#d9d2bf] bg-transparent px-0 text-[15px] text-[#1c1b19] outline-none transition-colors duration-150 placeholder:text-[#8a8573] focus:border-[#3f2b94] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3f2b94]"
+                className={`h-12 w-full rounded-none border-0 border-b border-[#D7E0D8] bg-transparent px-0 text-[15px] text-[#20342E] outline-none placeholder:text-[#718077] focus:border-[#7555D9] ${transition} ${focusRing}`}
               />
             </div>
 
@@ -152,7 +161,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="login-password"
-                className="mb-2 block text-[13px] font-medium text-[#1c1b19]"
+                className="mb-2 block text-[13px] font-medium text-[#20342E]"
               >
                 Password
               </label>
@@ -166,14 +175,14 @@ export default function LoginPage() {
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="Enter your password"
-                  className="h-12 w-full rounded-none border-0 border-b border-[#d9d2bf] bg-transparent px-0 pr-12 text-[15px] text-[#1c1b19] outline-none transition-colors duration-150 placeholder:text-[#8a8573] focus:border-[#3f2b94] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3f2b94]"
+                  className={`h-12 w-full rounded-none border-0 border-b border-[#D7E0D8] bg-transparent px-0 pr-12 text-[15px] text-[#20342E] outline-none placeholder:text-[#718077] focus:border-[#7555D9] ${transition} ${focusRing}`}
                 />
 
                 <button
                   type="button"
                   onClick={() => setShowPassword((visible) => !visible)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-[#5f5b50] transition-colors hover:text-[#3f2b94] focus-visible:outline-2 focus-visible:outline-[#3f2b94]"
+                  className={`absolute inset-y-0 right-0 flex w-10 items-center justify-center text-[#53645A] hover:text-[#7555D9] ${transition} ${focusRing}`}
                 >
                   {showPassword ? (
                     <EyeOff size={18} aria-hidden="true" />
@@ -188,7 +197,7 @@ export default function LoginPage() {
             {error && (
               <p
                 role="alert"
-                className="border border-[#d9a7a0] bg-[#fff8f5] px-4 py-3 text-sm leading-6 text-[#9b352b]"
+                className="border border-[#D7B6AE] bg-[#F8EDE9] px-4 py-3 text-sm leading-6 text-[#913F32]"
               >
                 {error}
               </p>
@@ -198,18 +207,18 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-[4px] bg-[#1c1b19] px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#3f2b94] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3f2b94] disabled:cursor-not-allowed disabled:opacity-60"
+              className={`flex h-12 w-full items-center justify-center gap-2 bg-[#142D29] px-5 text-sm font-medium text-[#F3F5EF] hover:bg-[#263C36] ${transition} ${focusRing} disabled:cursor-not-allowed disabled:opacity-60`}
             >
               {loading ? 'Logging in…' : 'Log in'}
               {!loading && <ArrowRight size={16} aria-hidden="true" />}
             </button>
           </form>
 
-          <p className="mt-8 text-center text-sm text-[#5f5b50]">
+          <p className="mt-8 text-center text-sm text-[#53645A]">
             New to Moudel AI?{' '}
             <Link
               to="/signup"
-              className="font-medium text-[#3f2b94] underline decoration-[#3f2b94]/40 underline-offset-4 transition-colors hover:decoration-[#3f2b94] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3f2b94]"
+              className={`font-medium text-[#7555D9] underline decoration-[#7555D9]/40 underline-offset-4 hover:decoration-[#7555D9] ${transition} ${focusRing}`}
             >
               Create an account
             </Link>

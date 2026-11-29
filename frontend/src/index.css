@@ -1,32 +1,109 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-@import "tailwindcss";
-.font-borel {
-  font-family: 'Borel', cursive;
-}
 
-.font-editor {
-  font-family: 'JetBrains Mono', monospace;
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* -----------------------------------------
+   MIDNIGHT BOTANICAL — DESIGN TOKENS
+----------------------------------------- */
 
 :root {
   color-scheme: light;
+
+  --color-forest: #142D29;
+  --color-forest-secondary: #263C36;
+
+  --color-background: #F3F5EF;
+  --color-surface: #FFFFFF;
+
+  --color-text-primary: #20342E;
+  --color-text-secondary: #53645A;
+
+  --color-violet: #7555D9;
+  --color-sage: #B8D7C5;
+  --color-amber: #DCA66B;
+
+  --color-border: #D7E0D8;
+
+  --font-heading: 'Source Serif 4', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
 }
+
+/* -----------------------------------------
+   GLOBAL RESET & BASE
+----------------------------------------- */
 
 html {
   scroll-behavior: smooth;
+  background: var(--color-background);
 }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* -----------------------------------------
+   TYPOGRAPHY UTILITIES
+----------------------------------------- */
+
+.font-serif {
+  font-family: var(--font-heading);
+}
+
+.font-sans {
+  font-family: var(--font-body);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* -----------------------------------------
+   ACCESSIBILITY & INTERACTION
+----------------------------------------- */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-violet);
+  outline-offset: 3px;
+}
+
+/* -----------------------------------------
+   REDUCED MOTION
+----------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
 
-body {
-  margin: 0;
-  background: #faf8f3;
-  color: #1b1a17;
-  font-family: 'Inter', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

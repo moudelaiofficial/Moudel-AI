@@ -18,19 +18,19 @@ import { Link } from 'react-router-dom'
 import SEO from '../../components/SEO.jsx'
 
 /* ------------------------------------------------------------------ */
-/* Moudel AI — Research Journal                                        */
+/* Moudel AI — Research Workspace                                      */
 /* ------------------------------------------------------------------ */
 
 const focusRing =
-  'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3f2b94]'
+  'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7555D9]'
 
 const ease = 'transition-colors duration-150 motion-reduce:transition-none'
 
-const primaryBtn = `inline-flex items-center justify-center gap-2 rounded-[4px] bg-[#1c1b19] px-6 py-3.5 text-sm font-medium text-white hover:bg-[#3f2b94] ${ease} ${focusRing}`
+const primaryBtn = `inline-flex items-center justify-center gap-2 bg-[#142D29] px-6 py-3.5 text-sm font-medium text-[#F3F5EF] hover:bg-[#263C36] ${ease} ${focusRing}`
 
-const textLink = `inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-[#1c1b19] underline decoration-[#d9d2bf] decoration-1 underline-offset-[6px] hover:decoration-[#3f2b94] ${ease} ${focusRing}`
+const textLink = `inline-flex items-center gap-1.5 text-sm font-medium text-[#20342E] underline decoration-[#B8D7C5] decoration-1 underline-offset-[6px] hover:decoration-[#7555D9] ${ease} ${focusRing}`
 
-const navLinkCls = `rounded-sm px-3 py-2 text-[13px] text-[#5f5b50] hover:bg-[#faf8f3] hover:text-[#1c1b19] ${ease} ${focusRing}`
+const navLinkCls = `px-3 py-2 text-[13px] text-[#53645A] hover:bg-[#E8EEE8] hover:text-[#20342E] ${ease} ${focusRing}`
 
 /* ------------------------------------------------------------------ */
 /* Content                                                             */
@@ -40,7 +40,6 @@ const navItems = [
   { label: 'Product', href: '#product' },
   { label: 'How it works', href: '#how-it-works' },
   { label: 'Workspace', href: '#workspace' },
-  { label: 'About', href: '#about' },
 ]
 
 const topics = ['Climate science', 'Medical AI', 'Language models']
@@ -140,10 +139,13 @@ const sampleSets = {
 
 function matchTopic(query) {
   const q = query.toLowerCase()
+
   if (/climate|weather|carbon|earth|emission/.test(q)) return 'climate'
-  if (/medic|clinic|health|disease|cancer|diagnos|patient/.test(q)) return 'medical'
+  if (/medic|clinic|health|disease|cancer|diagnos|patient/.test(q))
+    return 'medical'
   if (/language|llm|nlp|retriev|transformer|gpt|generation|context/.test(q))
     return 'language'
+
   return null
 }
 
@@ -159,7 +161,7 @@ const progression = [
     label: 'Question',
     session: 'Session 1',
     body: (
-      <p className="font-serif text-2xl leading-snug text-[#1c1b19]">
+      <p className="font-serif text-2xl leading-snug text-[#20342E]">
         How does retrieval affect long-context reasoning?
       </p>
     ),
@@ -169,10 +171,10 @@ const progression = [
     session: 'Session 1',
     body: (
       <div>
-        <p className="font-serif text-xl leading-snug text-[#1c1b19]">
+        <p className="font-serif text-xl leading-snug text-[#20342E]">
           Lost in the Middle: How Language Models Use Long Contexts
         </p>
-        <p className="mt-2 text-xs text-[#5f5b50]">Liu et al. · 2024</p>
+        <p className="mt-2 text-xs text-[#53645A]">Liu et al. · 2024</p>
       </div>
     ),
   },
@@ -180,7 +182,7 @@ const progression = [
     label: 'Notes',
     session: 'Session 2',
     body: (
-      <p className="font-serif text-xl leading-snug text-[#3f2b94]">
+      <p className="font-serif text-xl leading-snug text-[#7555D9]">
         Evidence selection may matter as much as context length.
       </p>
     ),
@@ -189,7 +191,7 @@ const progression = [
     label: 'Next direction',
     session: 'Session 3',
     body: (
-      <p className="font-serif text-xl leading-snug text-[#1c1b19]">
+      <p className="font-serif text-xl leading-snug text-[#20342E]">
         Compare retrieval-based and long-context approaches.
       </p>
     ),
@@ -222,13 +224,13 @@ const features = [
   {
     n: '01',
     title: 'Discover relevant research.',
-    text: 'Begin with a question in plain language and see which papers bear on it, with enough context to decide what to read.',
+    text: 'Begin with a question in plain language and explore papers related to what you want to understand.',
     detail: (
-      <div className="border-b border-[#d9d2bf] pb-3">
-        <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-[#5f5b50]">
-          <Search size={12} aria-hidden="true" /> Question
+      <div className="border-b border-[#D7E0D8] pb-3">
+        <p className="flex items-center gap-2 text-[11px] font-medium text-[#53645A]">
+          <Search size={12} aria-hidden="true" /> Research question
         </p>
-        <p className="mt-2 font-serif text-lg text-[#1c1b19]">
+        <p className="mt-2 font-serif text-lg text-[#20342E]">
           How does retrieval affect long-context reasoning?
         </p>
       </div>
@@ -236,26 +238,30 @@ const features = [
   },
   {
     n: '02',
-    title: 'Save papers to collections.',
-    text: 'Give each line of inquiry a home, so useful papers stay together instead of scattering across tabs and downloads.',
+    title: 'Organize papers into collections.',
+    text: 'Give each research direction a place of its own. Keep related papers together instead of scattering them across tabs and downloads.',
     detail: (
-      <div className="flex items-center gap-3 border border-[#d9d2bf] bg-[#faf8f3] px-4 py-3">
-        <FolderOpen size={16} className="shrink-0 text-[#3f2b94]" aria-hidden="true" />
+      <div className="flex items-center gap-3 border border-[#D7E0D8] bg-[#E8EEE8] px-4 py-3">
+        <FolderOpen size={16} className="shrink-0 text-[#263C36]" aria-hidden="true" />
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-[#1c1b19]">Long-context research</p>
-          <p className="text-xs text-[#5f5b50]">3 sources saved</p>
+          <p className="truncate text-sm font-medium text-[#20342E]">
+            Long-context research
+          </p>
+          <p className="text-xs text-[#53645A]">3 sources saved</p>
         </div>
       </div>
     ),
   },
   {
     n: '03',
-    title: 'Keep notes and tags with sources.',
-    text: 'Write down what you understood while it is fresh, and label it so related ideas can find each other later.',
+    title: 'Keep notes connected to sources.',
+    text: 'Capture observations as you read. Use notes and tags to keep useful ideas connected to the research behind them.',
     detail: (
       <div>
-        <p className="text-sm font-medium text-[#1c1b19]">Lost in the Middle · 2024</p>
-        <p className="mt-2 border-l-2 border-[#3f2b94] pl-3 font-serif text-base text-[#3f2b94]">
+        <p className="text-sm font-medium text-[#20342E]">
+          Lost in the Middle · 2024
+        </p>
+        <p className="mt-2 border-l-2 border-[#7555D9] pl-3 font-serif text-base text-[#7555D9]">
           Evidence selection may matter as much as context length.
         </p>
         <div className="mt-3 flex gap-1.5">
@@ -267,30 +273,19 @@ const features = [
   },
   {
     n: '04',
-    title: 'Return with context.',
-    text: 'Come back to the question, the sources, and the thinking around them, instead of rebuilding the trail from memory.',
+    title: 'Continue where your research left off.',
+    text: 'Return to your questions, sources, and earlier thinking without having to reconstruct the entire research trail.',
     detail: (
       <div>
-        <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-[#5f5b50]">
-          <History size={12} aria-hidden="true" /> Pick up where you left off
+        <p className="flex items-center gap-2 text-[11px] font-medium text-[#53645A]">
+          <History size={12} aria-hidden="true" /> Research direction
         </p>
-        <p className="mt-2 font-serif text-lg text-[#1c1b19]">
-          Compare retrieval-based and long-context approache.
+        <p className="mt-2 font-serif text-lg text-[#20342E]">
+          Compare retrieval-based and long-context approaches.
         </p>
       </div>
     ),
   },
-]
-
-const ledger = [
-  { name: 'Authentication, collections and saved-paper APIs', status: 'Implemented' },
-  { name: 'Paper de-duplication, user-scoped access and rate limits', status: 'Implemented' },
-  { name: 'ZERA backend chat proxy', status: 'Implemented' },
-  { name: 'Unified PubMed, OpenAlex and arXiv discovery', status: 'In progress' },
-  { name: 'Persistent editor and research workspace', status: 'In progress' },
-  { name: 'ZERA chat panel in the frontend', status: 'In progress' },
-  { name: 'Malayalam query and response translation', status: 'In progress' },
-  { name: 'Explain Simply and chat with my collection', status: 'Planned' },
 ]
 
 /* ------------------------------------------------------------------ */
@@ -318,23 +313,13 @@ function Brand() {
     <Link
       to="/"
       aria-label="Moudel AI home"
-      className={`inline-flex items-center gap-2 rounded-sm ${focusRing}`}
+      className={`inline-flex items-center gap-2 ${focusRing}`}
     >
       <BrandMark />
-      <span className="font-serif text-lg tracking-tight text-[#1c1b19]">
-        Moudel<span className="text-[#3f2b94]"></span>
+      <span className="font-serif text-lg tracking-tight text-[#20342E]">
+        Moudel
       </span>
     </Link>
-  )
-}
-
-function Meta({ children, className = '' }) {
-  return (
-    <p
-      className={`text-[11px] font-medium uppercase tracking-[0.14em] text-[#5f5b50] ${className}`}
-    >
-      {children}
-    </p>
   )
 }
 
@@ -347,7 +332,7 @@ function Heading({
 }) {
   return (
     <Tag
-      className={`m-0! font-serif! font-normal! text-[#1c1b19]! ${
+      className={`m-0! font-serif! font-normal! text-[#20342E]! ${
         tight ? 'tracking-[-0.035em]!' : 'tracking-[-0.015em]!'
       } ${className}`}
       {...props}
@@ -359,14 +344,14 @@ function Heading({
 
 function Chip({ children, tone = 'violet' }) {
   const tones = {
-    violet: 'bg-[#ece8fa] text-[#3f2b94]',
-    sage: 'bg-[#e4ebe3] text-[#3f5a4b]',
-    plain: 'border border-[#d9d2bf] bg-transparent text-[#5f5b50]',
+    violet: 'bg-[#EEE9FC] text-[#6245BD]',
+    sage: 'bg-[#E2ECE4] text-[#263C36]',
+    plain: 'border border-[#D7E0D8] bg-transparent text-[#53645A]',
   }
 
   return (
     <span
-      className={`inline-flex items-center rounded-[3px] px-2.5 py-1 text-[11px] ${tones[tone]}`}
+      className={`inline-flex items-center px-2.5 py-1 text-[11px] ${tones[tone]}`}
     >
       {children}
     </span>
@@ -375,7 +360,7 @@ function Chip({ children, tone = 'violet' }) {
 
 function Cite({ n }) {
   return (
-    <span className="mx-0.5 inline-flex min-w-[1.25rem] items-center justify-center rounded-[3px] bg-[#ece8fa] px-1 text-[11px] font-medium text-[#3f2b94]">
+    <span className="mx-0.5 inline-flex min-w-[1.25rem] items-center justify-center bg-[#EEE9FC] px-1 text-[11px] font-medium text-[#6245BD]">
       {n}
     </span>
   )
@@ -383,8 +368,8 @@ function Cite({ n }) {
 
 function ThreadRule() {
   return (
-    <div className="relative border-t border-[#d9d2bf]" aria-hidden="true">
-      <span className="absolute -top-[4px] left-0 size-2 rounded-full bg-[#3f2b94]" />
+    <div className="relative border-t border-[#D7E0D8]" aria-hidden="true">
+      <span className="absolute -top-[4px] left-0 size-2 rounded-full bg-[#7555D9]" />
     </div>
   )
 }
@@ -408,7 +393,7 @@ function Header() {
   const close = () => setOpen(false)
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#d9d2bf] bg-[#f6f2e8]/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 w-full border-b border-[#D7E0D8] bg-[#F3F5EF]">
       <div className="mx-auto flex h-[68px] w-full max-w-[1400px] items-center justify-between gap-6 px-4 sm:px-8">
         <div className="flex items-center md:flex-1">
           <Brand />
@@ -428,7 +413,7 @@ function Header() {
           </Link>
           <Link
             to="/signup"
-            className={`rounded-[4px] bg-[#1c1b19] px-5 py-2.5 text-[13px] font-medium text-white hover:bg-[#3f2b94] ${ease} ${focusRing}`}
+            className={`bg-[#142D29] px-5 py-2.5 text-[13px] font-medium text-[#F3F5EF] hover:bg-[#263C36] ${ease} ${focusRing}`}
           >
             Get started
           </Link>
@@ -440,9 +425,13 @@ function Header() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
-          className={`grid size-10 place-items-center rounded-[4px] border border-[#d9d2bf] text-[#1c1b19] hover:bg-[#ece8fa] md:hidden ${ease} ${focusRing}`}
+          className={`grid size-10 place-items-center border border-[#D7E0D8] text-[#20342E] hover:bg-[#E2ECE4] md:hidden ${ease} ${focusRing}`}
         >
-          {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+          {open ? (
+            <X size={18} aria-hidden="true" />
+          ) : (
+            <Menu size={18} aria-hidden="true" />
+          )}
         </button>
       </div>
 
@@ -450,16 +439,16 @@ function Header() {
         <nav
           id="mobile-menu"
           aria-label="Mobile"
-          className="border-t border-[#d9d2bf] bg-[#f6f2e8] px-4 pb-5 pt-2 sm:px-8 md:hidden"
+          className="border-t border-[#D7E0D8] bg-[#F3F5EF] px-4 pb-5 pt-2 sm:px-8 md:hidden"
         >
           <ul>
             {[...navItems, { label: 'Log in', to: '/login' }].map((item) => (
-              <li key={item.label} className="border-b border-[#e8e2d1]">
+              <li key={item.label} className="border-b border-[#D7E0D8]">
                 {item.to ? (
                   <Link
                     to={item.to}
                     onClick={close}
-                    className={`block py-3.5 text-base text-[#1c1b19] ${focusRing}`}
+                    className={`block py-3.5 text-base text-[#20342E] ${focusRing}`}
                   >
                     {item.label}
                   </Link>
@@ -467,7 +456,7 @@ function Header() {
                   <a
                     href={item.href}
                     onClick={close}
-                    className={`block py-3.5 text-base text-[#1c1b19] ${focusRing}`}
+                    className={`block py-3.5 text-base text-[#20342E] ${focusRing}`}
                   >
                     {item.label}
                   </a>
@@ -475,7 +464,12 @@ function Header() {
               </li>
             ))}
           </ul>
-          <Link to="/signup" onClick={close} className={`${primaryBtn} mt-5 w-full`}>
+
+          <Link
+            to="/signup"
+            onClick={close}
+            className={`${primaryBtn} mt-5 w-full`}
+          >
             Get started
           </Link>
         </nav>
@@ -508,24 +502,24 @@ function HeroCluster() {
   ]
 
   return (
-    <div className="border border-[#d9d2bf] bg-[#fffdf8] p-5 sm:p-7">
-      <div className="flex items-center justify-between gap-4 border-b border-[#e8e2d1] pb-4">
-        <p className="text-xs font-medium text-[#1c1b19]">Research question</p>
-        <Chip tone="plain">Nº 01</Chip>
+    <div className="border border-[#D7E0D8] bg-white p-5 sm:p-7">
+      <div className="flex items-center justify-between gap-4 border-b border-[#D7E0D8] pb-4">
+        <p className="text-xs font-medium text-[#20342E]">Research question</p>
+        <Chip tone="plain">Research example</Chip>
       </div>
 
       <div className="mt-5 grid gap-8 sm:grid-cols-[minmax(0,1fr)_13rem] sm:gap-10">
-        <ol className="relative ml-1.5 space-y-6 border-l border-[#d9d2bf] pl-6">
+        <ol className="relative ml-1.5 space-y-6 border-l border-[#B8D7C5] pl-6">
           {papers.map((paper) => (
             <li key={paper.n} className="relative">
               <span
                 aria-hidden="true"
-                className="absolute -left-[29px] top-2 size-[7px] rounded-full bg-[#3f2b94]"
+                className="absolute -left-[29px] top-2 size-[7px] rounded-full bg-[#7555D9]"
               />
-              <p className="font-serif text-lg leading-snug text-[#1c1b19]">
+              <p className="font-serif text-lg leading-snug text-[#20342E]">
                 {paper.title}
               </p>
-              <p className="mt-1 flex items-center gap-1 text-xs text-[#5f5b50]">
+              <p className="mt-1 flex items-center gap-1 text-xs text-[#53645A]">
                 <Cite n={paper.n} /> {paper.meta}
               </p>
             </li>
@@ -533,19 +527,21 @@ function HeroCluster() {
         </ol>
 
         <div className="sm:self-center">
-          <p className="font-serif text-lg leading-snug text-[#3f2b94]">
+          <p className="font-serif text-lg leading-snug text-[#263C36]">
             Evidence selection may matter as much as context length.
           </p>
-          <p className="mt-3 flex items-center gap-1 text-xs text-[#5f5b50]">
+          <p className="mt-3 flex items-center gap-1 text-xs text-[#53645A]">
             <CornerDownRight size={12} aria-hidden="true" /> see <Cite n={2} />
           </p>
         </div>
       </div>
 
-      <div className="mt-7 flex items-center gap-2.5 border-t border-[#e8e2d1] pt-5 text-sm text-[#3f5a4b]">
+      <div className="mt-7 flex items-center gap-2.5 border-t border-[#D7E0D8] pt-5 text-sm text-[#263C36]">
         <FolderOpen size={15} aria-hidden="true" />
-        <span className="text-[#5f5b50]">Collection</span>
-        <span className="font-medium text-[#1c1b19]">Long-context research</span>
+        <span className="text-[#53645A]">Collection</span>
+        <span className="font-medium text-[#20342E]">
+          Long-context research
+        </span>
       </div>
     </div>
   )
@@ -558,48 +554,51 @@ function Hero() {
         <ThreadRule />
 
         <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <Heading
-            as="h1"
-            tight
-            className="text-[clamp(2.5rem,9vw,8rem)]! leading-[0.96]! lg:col-span-9"
-          >
-            <span className="block">Research is</span>
-            <span className="block lg:pl-[12%]">
-              <em className="text-[#3f2b94]!">more than</em>
-            </span>
-            <span className="block">finding answers.</span>
-          </Heading>
+          <div className="lg:col-span-8">
+            <Heading
+              as="h1"
+              tight
+              className="max-w-5xl text-[clamp(2.7rem,7.5vw,7rem)]! leading-[1.02]!"
+            >
+              Turn research questions into connected knowledge.
+            </Heading>
 
-          <aside className="lg:col-span-3 lg:pt-6">
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#5f5b50]">
-              Question Nº 1
+            <p className="mt-7 max-w-2xl text-lg leading-8 text-[#53645A]">
+              Discover academic papers, organize your sources, capture
+              insights, and build a research trail that grows with every
+              question.
             </p>
-            <p className="mt-3 border-t border-[#d9d2bf] pt-4 font-serif text-2xl leading-snug text-[#1c1b19]">
+          </div>
+
+          <aside className="border-l-2 border-[#B8D7C5] pl-5 lg:col-span-3 lg:col-start-10 lg:mt-2">
+            <p className="text-xs font-medium text-[#53645A]">
+              Start with a question
+            </p>
+            <p className="mt-3 font-serif text-2xl leading-snug text-[#20342E]">
               How does retrieval affect long-context reasoning?
             </p>
-            <p className="mt-4 text-sm leading-6 text-[#5f5b50]">
-              One question, with its sources, a note, and a collection to hold them.
+            <p className="mt-4 text-sm leading-6 text-[#53645A]">
+              Follow the connections between questions, papers, and ideas.
             </p>
           </aside>
         </div>
 
-        <div className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:items-center lg:gap-8">
+        <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:items-center lg:gap-8">
           <div className="lg:col-span-4">
-            <p className="max-w-sm text-lg leading-8 text-[#5f5b50]">
-              Moudel brings your research questions, papers and ideas together in one workspace.
-            </p>
-
-            <div className="mt-8 flex flex-col items-start gap-5">
+            <div className="flex flex-col items-start gap-5">
               <Link to="/signup" className={primaryBtn}>
-                Explore Moudel <ArrowRight size={16} aria-hidden="true" />
+                Get started <ArrowRight size={16} aria-hidden="true" />
               </Link>
-              <a href="#how-it-works" className={textLink}>
-                Explore the workflow <ArrowRight size={14} aria-hidden="true" />
+
+              <a href="#product" className={textLink}>
+                Explore the research experience
+                <ArrowRight size={14} aria-hidden="true" />
               </a>
             </div>
 
-            <p className="mt-8 text-xs leading-5 text-[#5f5b50]">
-              Product preview. Features are being integrated in stages.
+            <p className="mt-8 max-w-sm text-xs leading-5 text-[#53645A]">
+              Explore an example of how a research question can connect
+              sources, insights, and a collection.
             </p>
           </div>
 
@@ -613,23 +612,24 @@ function Hero() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Constellation                                                       */
+/* Interactive research map                                            */
 /* ------------------------------------------------------------------ */
 
 function TopicButtons({ onPick, active }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="mr-1 text-xs text-[#5f5b50]">Try</span>
+      <span className="mr-1 text-xs text-[#53645A]">Explore</span>
+
       {topics.map((topic) => (
         <button
           key={topic}
           type="button"
           onClick={() => onPick(topic)}
           aria-pressed={active === topic}
-          className={`rounded-[4px] border px-3 py-1.5 text-xs ${ease} ${focusRing} ${
+          className={`border px-3 py-1.5 text-xs ${ease} ${focusRing} ${
             active === topic
-              ? 'border-[#3f2b94] bg-[#ece8fa] text-[#3f2b94]'
-              : 'border-[#d9d2bf] text-[#5f5b50] hover:border-[#3f2b94] hover:bg-[#faf8f3]'
+              ? 'border-[#7555D9] bg-[#EEE9FC] text-[#6245BD]'
+              : 'border-[#D7E0D8] text-[#53645A] hover:border-[#7555D9] hover:bg-[#E8EEE8]'
           }`}
         >
           {topic}
@@ -668,22 +668,25 @@ function Constellation() {
     <section
       id="product"
       aria-labelledby="product-title"
-      className="scroll-mt-4 border-y border-[#d9d2bf] bg-[#faf8f3] px-4 py-20 sm:px-8 sm:py-28"
+      className="scroll-mt-4 border-y border-[#D7E0D8] bg-[#E8EEE8] px-4 py-20 sm:px-8 sm:py-28"
     >
       <div className="mx-auto max-w-[1400px]">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
+            <p className="mb-4 text-sm font-medium text-[#7555D9]">
+              Explore connected research
+            </p>
             <Heading
               id="product-title"
               className="max-w-2xl text-[clamp(2rem,5vw,3.75rem)]! leading-[1.08]!"
             >
-              Start with a question. See what gathers around it.
+              One question can lead to many discoveries.
             </Heading>
           </div>
 
-          <p className="max-w-xs border-l-2 border-[#3f2b94] pl-4 text-xs leading-5 text-[#5f5b50]">
-            Sample results are illustrative. This preview runs in your browser and is not a live
-            search.
+          <p className="max-w-xs border-l-2 border-[#7555D9] pl-4 text-xs leading-5 text-[#53645A]">
+            Explore sample research connections. The examples below are
+            illustrative, not live search results.
           </p>
         </div>
 
@@ -700,7 +703,7 @@ function Constellation() {
                 <path
                   key={i}
                   d={slot.path}
-                  stroke="#d9d2bf"
+                  stroke="#B8D7C5"
                   strokeWidth="1"
                   vectorEffect="non-scaling-stroke"
                 />
@@ -710,14 +713,14 @@ function Constellation() {
               <>
                 <path
                   d="M500 290 C500 400 400 440 400 560"
-                  stroke="#3f2b94"
+                  stroke="#7555D9"
                   strokeOpacity="0.65"
                   strokeWidth="1"
                   vectorEffect="non-scaling-stroke"
                 />
                 <path
                   d="M400 560 C560 560 640 585 800 585"
-                  stroke="#3f5a4b"
+                  stroke="#263C36"
                   strokeWidth="1"
                   strokeDasharray="4 4"
                   vectorEffect="non-scaling-stroke"
@@ -727,14 +730,19 @@ function Constellation() {
           </svg>
 
           <div
-            className={`${nodePos} z-10 border border-[#d9d2bf] bg-[#fffdf8] p-5 lg:left-1/2 lg:top-[45.3%] lg:w-[25rem]`}
+            className={`${nodePos} z-10 border border-[#D7E0D8] bg-white p-5 lg:left-1/2 lg:top-[45.3%] lg:w-[25rem]`}
           >
-            <form onSubmit={handleSubmit} role="search" aria-label="Research preview search">
+            <form
+              onSubmit={handleSubmit}
+              role="search"
+              aria-label="Research preview search"
+            >
               <label
                 htmlFor="journal-query"
-                className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#3f2b94]"
+                className="flex items-center gap-2 text-xs font-medium text-[#6245BD]"
               >
-                <Search size={13} aria-hidden="true" /> Start here · your question
+                <Search size={13} aria-hidden="true" />
+                Your research question
               </label>
 
               <input
@@ -744,11 +752,11 @@ function Constellation() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="What do you want to understand?"
                 autoComplete="off"
-                className={`mt-3 w-full rounded-none border-0 border-b border-[#d9d2bf] bg-transparent px-0 py-3 font-serif text-xl text-[#1c1b19] placeholder:text-[#8a8573] focus:border-[#3f2b94] focus:outline-none ${focusRing}`}
+                className={`mt-3 w-full rounded-none border-0 border-b border-[#D7E0D8] bg-transparent px-0 py-3 font-serif text-xl text-[#20342E] placeholder:text-[#718077] focus:border-[#7555D9] focus:outline-none ${focusRing}`}
               />
 
               <button type="submit" className={`${primaryBtn} mt-5 w-full !py-3`}>
-                Explore <ArrowRight size={15} aria-hidden="true" />
+                Explore question <ArrowRight size={15} aria-hidden="true" />
               </button>
             </form>
 
@@ -756,12 +764,15 @@ function Constellation() {
               <TopicButtons onPick={pickTopic} active={activeTopic} />
             </div>
 
-            <p aria-live="polite" className="mt-4 break-words text-xs leading-5 text-[#5f5b50]">
+            <p
+              aria-live="polite"
+              className="mt-4 break-words text-xs leading-5 text-[#53645A]"
+            >
               {set
                 ? `Illustrative sample for “${submitted}”.`
                 : submitted
                   ? `No sample for “${submitted}” in this preview.`
-                  : 'Type a question or choose a topic to begin.'}
+                  : 'Enter a question or choose a research topic.'}
             </p>
           </div>
 
@@ -774,17 +785,18 @@ function Constellation() {
                   <div
                     key={paper.title}
                     style={{ '--x': `${slot.x}%`, '--y': `${slot.y}%` }}
-                    className={`${nodePos} bg-[#faf8f3] max-lg:ml-2 max-lg:border-l max-lg:border-[#d9d2bf] max-lg:pl-5 lg:left-[var(--x)] lg:top-[var(--y)] lg:w-[15rem] lg:border-t lg:border-[#d9d2bf] lg:pt-3`}
+                    className={`${nodePos} bg-[#E8EEE8] max-lg:ml-2 max-lg:border-l max-lg:border-[#B8D7C5] max-lg:pl-5 lg:left-[var(--x)] lg:top-[var(--y)] lg:w-[15rem] lg:border-t lg:border-[#B8D7C5] lg:pt-3`}
                   >
-                    <p className="flex items-center gap-1.5 text-[11px] text-[#3f2b94] lg:hidden">
-                      <CornerDownRight size={12} aria-hidden="true" /> {paper.relation}
+                    <p className="flex items-center gap-1.5 text-[11px] text-[#6245BD] lg:hidden">
+                      <CornerDownRight size={12} aria-hidden="true" />
+                      {paper.relation}
                     </p>
 
-                    <p className="font-serif text-base leading-snug text-[#1c1b19] max-lg:mt-1">
+                    <p className="font-serif text-base leading-snug text-[#20342E] max-lg:mt-1">
                       {paper.title}
                     </p>
 
-                    <p className="mt-1.5 text-xs text-[#5f5b50]">
+                    <p className="mt-1.5 text-xs text-[#53645A]">
                       {paper.authors} · {paper.year}
                     </p>
                   </div>
@@ -795,7 +807,7 @@ function Constellation() {
                 <span
                   key={`label-${paper.title}`}
                   style={{ left: `${slots[i].lx}%`, top: `${slots[i].ly}%` }}
-                  className="absolute z-[5] hidden -translate-x-1/2 -translate-y-1/2 bg-[#faf8f3] px-1.5 text-[11px] text-[#5f5b50] lg:block"
+                  className="absolute z-[5] hidden -translate-x-1/2 -translate-y-1/2 bg-[#E8EEE8] px-1.5 text-[11px] text-[#53645A] lg:block"
                 >
                   {paper.relation}
                 </span>
@@ -803,34 +815,35 @@ function Constellation() {
 
               <span
                 style={{ left: '45.5%', top: '67%' }}
-                className="absolute z-[5] hidden -translate-x-1/2 -translate-y-1/2 bg-[#faf8f3] px-1.5 text-[11px] text-[#3f2b94] lg:block"
+                className="absolute z-[5] hidden -translate-x-1/2 -translate-y-1/2 bg-[#E8EEE8] px-1.5 text-[11px] text-[#6245BD] lg:block"
               >
                 leads to
               </span>
 
               <span
                 style={{ left: '61%', top: '89.5%' }}
-                className="absolute z-[5] hidden -translate-x-1/2 -translate-y-1/2 bg-[#faf8f3] px-1.5 text-[11px] text-[#3f5a4b] lg:block"
+                className="absolute z-[5] hidden -translate-x-1/2 -translate-y-1/2 bg-[#E8EEE8] px-1.5 text-[11px] text-[#263C36] lg:block"
               >
                 filed in
               </span>
 
               <div
-                className={`${nodePos} bg-[#faf8f3] max-lg:ml-2 max-lg:border-l max-lg:border-[#3f2b94] max-lg:pl-5 lg:left-[40%] lg:top-[87.5%] lg:w-[17rem]`}
+                className={`${nodePos} bg-[#E8EEE8] max-lg:ml-2 max-lg:border-l max-lg:border-[#7555D9] max-lg:pl-5 lg:left-[40%] lg:top-[87.5%] lg:w-[17rem]`}
               >
-                <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-[#5f5b50]">
-                  <Pencil size={12} aria-hidden="true" /> Insight
+                <p className="flex items-center gap-1.5 text-xs font-medium text-[#53645A]">
+                  <Pencil size={12} aria-hidden="true" />
+                  Research insight
                 </p>
-                <p className="mt-1.5 font-serif text-lg leading-snug text-[#3f2b94]">
+                <p className="mt-1.5 font-serif text-lg leading-snug text-[#6245BD]">
                   {set.note}
                 </p>
               </div>
 
               <div className={`${nodePos} max-lg:ml-2 lg:left-[80%] lg:top-[91.4%]`}>
-                <span className="inline-flex items-center gap-2.5 border border-[#d9d2bf] bg-[#e4ebe3] px-3.5 py-2 text-sm text-[#3f5a4b]">
+                <span className="inline-flex items-center gap-2.5 border border-[#B8D7C5] bg-[#E2ECE4] px-3.5 py-2 text-sm text-[#263C36]">
                   <FolderOpen size={15} aria-hidden="true" />
                   <span>
-                    <span className="text-[#5f5b50]">Collection, </span>
+                    <span className="text-[#53645A]">Collection, </span>
                     <span className="font-medium">{set.collection}</span>
                   </span>
                 </span>
@@ -838,36 +851,20 @@ function Constellation() {
             </>
           ) : (
             <div
-              className={`${nodePos} max-w-md border border-dashed border-[#d9d2bf] px-5 py-6 text-center lg:left-1/2 lg:top-[86%] lg:w-[26rem]`}
+              className={`${nodePos} max-w-md border border-dashed border-[#B8D7C5] px-5 py-6 text-center lg:left-1/2 lg:top-[86%] lg:w-[26rem]`}
             >
-              <p className="font-serif text-xl text-[#1c1b19]">
-                {submitted ? 'Nothing to gather for that question yet' : 'The canvas is empty'}
+              <p className="font-serif text-xl text-[#20342E]">
+                {submitted
+                  ? 'No matching sample in this preview'
+                  : 'Your research map starts here'}
               </p>
-              <p className="mt-2 text-sm leading-6 text-[#5f5b50]">
-                This demo only includes samples for a few topics and does not search anything.
-                Pick one of the topics above to see how a question gathers sources, an insight, and
-                a collection.
+              <p className="mt-2 text-sm leading-6 text-[#53645A]">
+                Choose one of the sample topics above to explore how a
+                question can connect papers, an insight, and a collection.
               </p>
             </div>
           )}
         </div>
-      </div>
-    </section>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/* Premise                                                             */
-/* ------------------------------------------------------------------ */
-
-function Premise() {
-  return (
-    <section aria-label="Premise" className="px-4 py-24 sm:px-8 sm:py-36">
-      <div className="mx-auto grid max-w-[1400px] gap-8 lg:grid-cols-12">
-        <p className="font-serif text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.2] tracking-[-0.015em] text-[#1c1b19] lg:col-span-8 lg:col-start-4">
-          A research question is not a one-time search. It is the beginning of{' '}
-          <em className="text-[#3f2b94]">a body of knowledge</em> that grows over time.
-        </p>
       </div>
     </section>
   )
@@ -882,23 +879,26 @@ function Progress() {
     <section
       id="how-it-works"
       aria-labelledby="how-title"
-      className="scroll-mt-4 border-t border-[#d9d2bf] px-4 pb-24 pt-20 sm:px-8 sm:pb-32 sm:pt-28"
+      className="scroll-mt-4 border-t border-[#D7E0D8] px-4 pb-24 pt-20 sm:px-8 sm:pb-32 sm:pt-28"
     >
       <div className="mx-auto max-w-[1400px]">
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-6">
+            <p className="mb-4 text-sm font-medium text-[#7555D9]">
+              Research over time
+            </p>
             <Heading
               id="how-title"
               className="text-[clamp(2rem,5vw,3.75rem)]! leading-[1.08]!"
             >
-              Thinking that carries over between sessions.
+              Let every session build on the last.
             </Heading>
           </div>
 
-          <p className="max-w-md text-[15px] leading-7 text-[#5f5b50] lg:col-span-4 lg:col-start-9 lg:self-end">
-            A question changes as you read. Moudel is being built to keep each step of that change
-            attached to the last one. The timeline below describes the intended research flow, not
-            a live product walkthrough.
+          <p className="max-w-md text-[15px] leading-7 text-[#53645A] lg:col-span-4 lg:col-start-9 lg:self-end">
+            Research rarely follows a straight line. Questions lead to
+            sources, sources lead to observations, and observations open
+            up new directions.
           </p>
         </div>
 
@@ -907,24 +907,28 @@ function Progress() {
             <li
               key={stage.label}
               style={{ '--i': i }}
-              className="relative border-t border-[#d9d2bf] pb-10 pt-5 lg:mt-[calc(var(--i)*4.5rem)] lg:border-l lg:pl-6 lg:pr-5 lg:first:border-l-0 lg:first:pl-0"
+              className="relative border-t border-[#D7E0D8] pb-10 pt-5 lg:mt-[calc(var(--i)*4.5rem)] lg:border-l lg:pl-6 lg:pr-5 lg:first:border-l-0 lg:first:pl-0"
             >
               <span
                 aria-hidden="true"
-                className="absolute -top-[5px] left-0 size-[9px] rounded-full bg-[#3f2b94] lg:left-[-5px] lg:first:left-0"
+                className="absolute -top-[5px] left-0 size-[9px] rounded-full bg-[#7555D9] lg:left-[-5px] lg:first:left-0"
               />
 
-              <p className="flex items-center justify-between gap-3 text-[11px] font-medium uppercase tracking-[0.14em]">
-                <span className="text-[#3f2b94]">
+              <p className="flex items-center justify-between gap-3 text-xs font-medium">
+                <span className="text-[#6245BD]">
                   {String(i + 1).padStart(2, '0')} — {stage.label}
                 </span>
-                <span className="text-[#5f5b50]">{stage.session}</span>
+                <span className="text-[#53645A]">{stage.session}</span>
               </p>
 
               <div className="mt-5">{stage.body}</div>
             </li>
           ))}
         </ol>
+
+        <p className="mt-5 text-xs text-[#53645A]">
+          An illustrative example of how a research trail can develop.
+        </p>
       </div>
     </section>
   )
@@ -945,31 +949,41 @@ function Workspace() {
     <section
       id="workspace"
       aria-labelledby="workspace-title"
-      className="scroll-mt-4 border-y border-[#d9d2bf] bg-[#ece8fa] px-4 py-20 sm:px-8 sm:py-28"
+      className="scroll-mt-4 border-y border-[#D7E0D8] bg-[#E8EEE8] px-4 py-20 sm:px-8 sm:py-28"
     >
       <div className="mx-auto max-w-[1400px]">
-        <div className="max-w-2xl">
-          <Heading
-            id="workspace-title"
-            className="text-[clamp(2rem,5vw,3.75rem)]! leading-[1.08]!"
-          >
-            A question, with its sources and its thinking beside it.
-          </Heading>
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="mb-4 text-sm font-medium text-[#7555D9]">
+              Inside a research workspace
+            </p>
+            <Heading
+              id="workspace-title"
+              className="text-[clamp(2rem,5vw,3.75rem)]! leading-[1.08]!"
+            >
+              Your sources, notes, and ideas belong together.
+            </Heading>
+          </div>
+
+          <p className="max-w-sm text-sm leading-7 text-[#53645A] lg:col-span-4 lg:col-start-9">
+            Keep the material behind a research question organized in one
+            place, with room for the thinking that develops around it.
+          </p>
         </div>
 
         <div
           role="group"
           aria-label="Illustrative preview of a Moudel research project"
-          className="mt-12 border border-[#d9d2bf] bg-[#fffdf8] lg:grid lg:grid-cols-[4.5rem_minmax(0,1fr)_14rem]"
+          className="mt-12 border border-[#D7E0D8] bg-white lg:grid lg:grid-cols-[4.5rem_minmax(0,1fr)_14rem]"
         >
-          <ul className="flex overflow-x-auto border-b border-[#e8e2d1] lg:flex-col lg:overflow-visible lg:border-b-0 lg:border-r">
+          <ul className="flex overflow-x-auto border-b border-[#D7E0D8] lg:flex-col lg:overflow-visible lg:border-b-0 lg:border-r">
             {collections.map((c) => (
               <li
                 key={c.name}
                 className={`shrink-0 whitespace-nowrap px-4 py-3 text-xs lg:flex-1 lg:px-0 lg:py-6 lg:text-center lg:[writing-mode:vertical-rl] lg:rotate-180 ${
                   c.active
-                    ? 'bg-[#ece8fa] font-medium text-[#3f2b94]'
-                    : 'text-[#5f5b50]'
+                    ? 'bg-[#E2ECE4] font-medium text-[#263C36]'
+                    : 'text-[#53645A]'
                 }`}
               >
                 {c.name}
@@ -979,23 +993,26 @@ function Workspace() {
 
           <div className="min-w-0 p-5 sm:p-10">
             <div className="flex items-center justify-between gap-4">
-              <p className="text-xs font-medium text-[#5f5b50]">Research question</p>
-              <Chip tone="plain">Illustrative preview</Chip>
+              <p className="text-xs font-medium text-[#53645A]">
+                Research question
+              </p>
+              <Chip tone="plain">Example workspace</Chip>
             </div>
 
-            <p className="mt-4 font-serif text-[clamp(1.75rem,3.4vw,2.9rem)] leading-[1.12] tracking-[-0.015em] text-[#1c1b19]">
+            <p className="mt-4 font-serif text-[clamp(1.75rem,3.4vw,2.9rem)] leading-[1.12] tracking-[-0.015em] text-[#20342E]">
               How does retrieval affect long-context reasoning?
             </p>
 
-            <p className="mt-12 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#5f5b50]">
-              <FileText size={13} aria-hidden="true" /> Sources
+            <p className="mt-12 flex items-center gap-2 text-xs font-medium text-[#53645A]">
+              <FileText size={13} aria-hidden="true" />
+              Research sources
             </p>
 
-            <ol className="mt-3 border-t border-[#d9d2bf]">
+            <ol className="mt-3 border-t border-[#D7E0D8]">
               {workspacePapers.map((paper) => (
                 <li
                   key={paper.n}
-                  className="grid gap-4 border-b border-[#e8e2d1] py-5 sm:grid-cols-[minmax(0,1fr)_14rem] sm:gap-8"
+                  className="grid gap-4 border-b border-[#D7E0D8] py-5 sm:grid-cols-[minmax(0,1fr)_14rem] sm:gap-8"
                 >
                   <div className="grid grid-cols-[1.75rem_minmax(0,1fr)]">
                     <span className="pt-0.5">
@@ -1003,24 +1020,30 @@ function Workspace() {
                     </span>
 
                     <div className="min-w-0">
-                      <p className="font-serif text-lg leading-snug text-[#1c1b19]">
+                      <p className="font-serif text-lg leading-snug text-[#20342E]">
                         {paper.title}
                       </p>
-                      <p className="mt-1 text-xs text-[#5f5b50]">{paper.meta}</p>
-                      <p className="mt-2 text-sm leading-6 text-[#5f5b50]">{paper.summary}</p>
+                      <p className="mt-1 text-xs text-[#53645A]">
+                        {paper.meta}
+                      </p>
+                      <p className="mt-2 text-sm leading-6 text-[#53645A]">
+                        {paper.summary}
+                      </p>
                     </div>
                   </div>
 
                   {paper.note && (
-                    <div className="border-l-2 border-[#3f2b94] pl-4">
-                      <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-[#5f5b50]">
-                        <Pencil size={11} aria-hidden="true" /> Note
+                    <div className="border-l-2 border-[#7555D9] pl-4">
+                      <p className="flex items-center gap-1.5 text-xs font-medium text-[#53645A]">
+                        <Pencil size={11} aria-hidden="true" />
+                        Research note
                       </p>
-                      <p className="mt-1.5 font-serif text-base leading-snug text-[#3f2b94]">
+                      <p className="mt-1.5 font-serif text-base leading-snug text-[#6245BD]">
                         Evidence selection may matter as much as context length.
                       </p>
-                      <p className="mt-2 flex items-center gap-1 text-xs text-[#5f5b50]">
-                        <Link2 size={12} aria-hidden="true" /> on <Cite n={2} />
+                      <p className="mt-2 flex items-center gap-1 text-xs text-[#53645A]">
+                        <Link2 size={12} aria-hidden="true" />
+                        Linked to <Cite n={2} />
                       </p>
                     </div>
                   )}
@@ -1029,9 +1052,10 @@ function Workspace() {
             </ol>
           </div>
 
-          <aside className="border-t border-[#e8e2d1] p-5 sm:p-8 lg:border-l lg:border-t-0 lg:px-6">
-            <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#5f5b50]">
-              <Tag size={13} aria-hidden="true" /> Tags
+          <aside className="border-t border-[#D7E0D8] p-5 sm:p-8 lg:border-l lg:border-t-0 lg:px-6">
+            <p className="flex items-center gap-2 text-xs font-medium text-[#53645A]">
+              <Tag size={13} aria-hidden="true" />
+              Research tags
             </p>
 
             <div className="mt-3 flex flex-wrap gap-1.5">
@@ -1040,24 +1064,25 @@ function Workspace() {
               <Chip tone="sage">Foundations</Chip>
             </div>
 
-            <p className="mt-9 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#5f5b50]">
-              <History size={13} aria-hidden="true" /> Context
+            <p className="mt-9 flex items-center gap-2 text-xs font-medium text-[#53645A]">
+              <History size={13} aria-hidden="true" />
+              Research context
             </p>
 
-            <dl className="mt-3 space-y-2 text-xs text-[#5f5b50]">
-              <div className="flex justify-between gap-3 border-b border-[#e8e2d1] pb-2">
+            <dl className="mt-3 space-y-2 text-xs text-[#53645A]">
+              <div className="flex justify-between gap-3 border-b border-[#D7E0D8] pb-2">
                 <dt>Sources</dt>
-                <dd className="text-[#1c1b19]">3</dd>
+                <dd className="text-[#20342E]">3</dd>
               </div>
 
-              <div className="flex justify-between gap-3 border-b border-[#e8e2d1] pb-2">
+              <div className="flex justify-between gap-3 border-b border-[#D7E0D8] pb-2">
                 <dt>Notes</dt>
-                <dd className="text-[#1c1b19]">1</dd>
+                <dd className="text-[#20342E]">1</dd>
               </div>
 
               <div className="pt-1">
                 <dt>Next direction</dt>
-                <dd className="mt-1 font-serif text-sm text-[#1c1b19]">
+                <dd className="mt-1 font-serif text-sm text-[#20342E]">
                   Compare retrieval-based and long-context approaches.
                 </dd>
               </div>
@@ -1065,9 +1090,8 @@ function Workspace() {
           </aside>
         </div>
 
-        <p className="mt-4 max-w-xl text-xs leading-5 text-[#5f5b50]">
-          A static illustration of the intended workspace. Nothing here is saved, and no backend is
-          connected yet.
+        <p className="mt-4 text-xs leading-5 text-[#53645A]">
+          An illustrative representation of the research workspace.
         </p>
       </div>
     </section>
@@ -1080,34 +1104,46 @@ function Workspace() {
 
 function Features() {
   return (
-    <section aria-labelledby="features-title" className="px-4 py-24 sm:px-8 sm:py-32">
+    <section
+      aria-labelledby="features-title"
+      className="px-4 py-24 sm:px-8 sm:py-32"
+    >
       <div className="mx-auto max-w-[1400px]">
         <div className="grid gap-6 lg:grid-cols-12">
-          <Heading
-            id="features-title"
-            className="text-[clamp(2rem,5vw,3.75rem)]! leading-[1.08]! lg:col-span-8 lg:col-start-4"
-          >
-            Four things a research desk should do well.
-          </Heading>
+          <div className="lg:col-span-8 lg:col-start-4">
+            <p className="mb-4 text-sm font-medium text-[#7555D9]">
+              A connected way to work
+            </p>
+            <Heading
+              id="features-title"
+              className="text-[clamp(2rem,5vw,3.75rem)]! leading-[1.08]!"
+            >
+              From finding papers to developing ideas.
+            </Heading>
+          </div>
         </div>
 
         <ol className="mt-14">
           {features.map((feature, i) => (
             <li
               key={feature.n}
-              className={`grid gap-6 border-t border-[#d9d2bf] py-10 md:grid-cols-[5rem_minmax(0,1fr)_minmax(0,22rem)] md:gap-10 ${
+              className={`grid gap-6 border-t border-[#D7E0D8] py-10 md:grid-cols-[5rem_minmax(0,1fr)_minmax(0,22rem)] md:gap-10 ${
                 i % 2 === 1 ? 'lg:ml-[10%]' : ''
               }`}
             >
-              <span className="font-serif text-4xl leading-none text-[#3f2b94]">
+              <span className="font-serif text-4xl leading-none text-[#7555D9]">
                 {feature.n}
               </span>
 
               <div className="max-w-xl">
-                <Heading as="h3" className="text-[clamp(1.5rem,2.6vw,2.2rem)]! leading-tight!">
+                <Heading
+                  as="h3"
+                  className="text-[clamp(1.5rem,2.6vw,2.2rem)]! leading-tight!"
+                >
                   {feature.title}
                 </Heading>
-                <p className="mt-3 text-[15px] leading-7 text-[#5f5b50]">
+
+                <p className="mt-3 text-[15px] leading-7 text-[#53645A]">
                   {feature.text}
                 </p>
               </div>
@@ -1122,106 +1158,44 @@ function Features() {
 }
 
 /* ------------------------------------------------------------------ */
-/* ZERA                                                                */
-/* ------------------------------------------------------------------ */
-
-function Zera() {
-  return (
-    <section
-      id="about"
-      aria-labelledby="about-title"
-      className="scroll-mt-4 border-t border-[#d9d2bf] px-4 py-24 sm:px-8 sm:py-32"
-    >
-      <div className="mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-3">
-          <p className="mt-1 inline-flex items-center border border-[#d9d2bf] bg-[#ece8fa] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#3f2b94]">
-            ZERA · Integration in progress
-          </p>
-        </div>
-
-        <div className="lg:col-span-8 lg:col-start-5">
-          <Heading
-            id="about-title"
-            className="text-[clamp(2rem,4.6vw,3.5rem)]! leading-[1.1]!"
-          >
-            Later, an assistant that starts from{' '}
-            <em className="text-[#3f2b94]!">your</em> sources.
-          </Heading>
-
-          <p className="mt-6 max-w-xl text-[15px] leading-7 text-[#5f5b50]">
-            ZERA is Moudel’s research assistant. The separate ZERA service is connected through a
-            backend chat proxy. The in-app chat experience, citation workflow and research-context
-            integration are being developed.
-          </p>
-
-          <p className="mt-4 max-w-xl text-[15px] font-medium leading-7 text-[#1c1b19]">
-            The chat interface shown in the product plan is not represented as a working chat on
-            this landing page. Collection-scoped conversations and persistent research context
-            remain planned integration work.
-          </p>
-
-          <ul className="mt-12 border-t border-[#d9d2bf]">
-            {ledger.map((item) => (
-              <li
-                key={item.name}
-                className="flex items-center justify-between gap-4 border-b border-[#e8e2d1] py-4"
-              >
-                <span className="font-serif text-base text-[#1c1b19] sm:text-lg">
-                  {item.name}
-                </span>
-
-                <span
-                  className={`shrink-0 text-[11px] font-medium uppercase tracking-[0.12em] ${
-                    item.highlight ? 'text-[#3f2b94]' : 'text-[#5f5b50]'
-                  }`}
-                >
-                  {item.status}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/* ------------------------------------------------------------------ */
 /* Closing                                                             */
 /* ------------------------------------------------------------------ */
 
 function Closing() {
   return (
-    <section aria-labelledby="closing-title" className="px-4 pb-20 pt-10 sm:px-8 sm:pb-28">
+    <section
+      aria-labelledby="closing-title"
+      className="bg-[#142D29] px-4 py-24 text-[#F3F5EF] sm:px-8 sm:py-32"
+    >
       <div className="mx-auto max-w-[1400px]">
-        <ThreadRule />
-
-        <Heading
-          id="closing-title"
-          tight
-          className="mt-14! text-[clamp(2.5rem,9vw,8rem)]! leading-[0.98]!"
-        >
-          Let your next question{' '}
-          <em className="text-[#3f2b94]!">lead somewhere.</em>
-        </Heading>
-
-        <div className="mt-16 grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <div className="lg:col-span-4 lg:col-start-2">
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#5f5b50]">
-              Question Nº 2
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <p className="mb-5 text-sm font-medium text-[#B8D7C5]">
+              Your next question starts somewhere
             </p>
-            <p className="mt-2 font-serif text-2xl leading-snug text-[#3f2b94]">
-              What would you want to understand next?
+
+            <Heading
+              id="closing-title"
+              tight
+              className="max-w-5xl text-[clamp(2.5rem,7vw,6rem)]! leading-[1.02]! !text-[#F3F5EF]"
+            >
+              Give your research ideas room to grow.
+            </Heading>
+
+            <p className="mt-6 max-w-xl text-base leading-7 text-[#D1DDD4]">
+              Bring your questions, explore the literature, and build
+              connections between the ideas that matter.
             </p>
           </div>
 
-          <div className="lg:col-span-4 lg:col-start-8">
-            <Link to="/signup" className={primaryBtn}>
-              Start a workspace <ArrowUpRight size={16} aria-hidden="true" />
+          <div className="lg:col-span-3 lg:col-start-10">
+            <Link
+              to="/signup"
+              className="inline-flex items-center gap-3 border border-[#B8D7C5] px-5 py-4 text-sm font-medium text-[#F3F5EF] hover:bg-[#263C36] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B8D7C5]"
+            >
+              Get started
+              <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
-            <p className="mt-4 text-xs text-[#5f5b50]">
-              Early development. Workspaces are not open yet.
-            </p>
           </div>
         </div>
       </div>
@@ -1234,7 +1208,7 @@ function Closing() {
 /* ------------------------------------------------------------------ */
 
 function Footer() {
-  const linkCls = `rounded-sm text-xs text-[#5f5b50] hover:text-[#3f2b94] ${ease} ${focusRing}`
+  const linkCls = `text-xs text-[#53645A] hover:text-[#7555D9] ${ease} ${focusRing}`
 
   const legalLinks = [
     { label: 'Privacy Policy', to: '/privacy' },
@@ -1246,38 +1220,49 @@ function Footer() {
   ]
 
   return (
-    <footer className="border-t border-[#d9d2bf] px-4 py-8 sm:px-8">
+    <footer className="border-t border-[#D7E0D8] px-4 py-8 sm:px-8">
       <div className="mx-auto max-w-[1400px]">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="space-y-3">
             <Brand />
-            <p className="max-w-xs text-xs leading-5 text-[#5f5b50]">
-              A research workspace for questions, sources, and ideas that grow together.
+            <p className="max-w-xs text-xs leading-5 text-[#53645A]">
+              A research workspace for questions, sources, and ideas that
+              grow together.
             </p>
           </div>
 
           <div>
-            <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.14em] text-[#5f5b50]">
+            <p className="mb-3 text-xs font-medium text-[#20342E]">
               Explore
             </p>
 
-            <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-3">
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-wrap gap-x-5 gap-y-3"
+            >
               {navItems.map((item) => (
                 <a key={item.href} href={item.href} className={linkCls}>
                   {item.label}
                 </a>
               ))}
-              <Link to="/login" className={linkCls}>Log in</Link>
-              <Link to="/signup" className={linkCls}>Get started</Link>
+              <Link to="/login" className={linkCls}>
+                Log in
+              </Link>
+              <Link to="/signup" className={linkCls}>
+                Get started
+              </Link>
             </nav>
           </div>
 
           <div>
-            <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.14em] text-[#5f5b50]">
+            <p className="mb-3 text-xs font-medium text-[#20342E]">
               Legal
             </p>
 
-            <nav aria-label="Legal navigation" className="flex flex-col gap-3">
+            <nav
+              aria-label="Legal navigation"
+              className="flex flex-col gap-3"
+            >
               {legalLinks.map((item) => (
                 <Link key={item.to} to={item.to} className={linkCls}>
                   {item.label}
@@ -1287,11 +1272,12 @@ function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 border-t border-[#d9d2bf] pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-[#5f5b50]">
+        <div className="mt-8 flex flex-col gap-3 border-t border-[#D7E0D8] pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-[#53645A]">
             © {new Date().getFullYear()} Moudel AI. All rights reserved.
           </p>
-          <p className="text-xs text-[#5f5b50]">
+
+          <p className="text-xs text-[#53645A]">
             Built for curious minds and persistent research.
           </p>
         </div>
@@ -1312,11 +1298,11 @@ function HomePage() {
   return (
     <div
       lang="en"
-      className="min-h-screen overflow-x-clip bg-[#f6f2e8] text-left font-sans tracking-normal text-[#1c1b19] antialiased"
+      className="min-h-screen overflow-x-clip bg-[#F3F5EF] text-left font-sans tracking-normal text-[#20342E] antialiased"
     >
       <SEO
-        title="Research Workspace for Papers and Ideas"
-        description="Explore academic papers, organize research sources, save notes, and develop ideas in Moudel AI, your intelligent research workspace."
+        title="Moudel AI — A Connected Research Workspace"
+        description="Explore academic research, organize papers into collections, capture insights, and develop connected ideas with Moudel AI."
         path="/"
       />
 
@@ -1325,11 +1311,9 @@ function HomePage() {
       <main>
         <Hero />
         <Constellation />
-        <Premise />
         <Progress />
         <Workspace />
         <Features />
-        <Zera />
         <Closing />
       </main>
 

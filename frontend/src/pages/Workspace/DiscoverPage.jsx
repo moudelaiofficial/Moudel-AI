@@ -83,7 +83,6 @@ function formatAuthors(authors) {
   return `${authors.slice(0, 3).join(', ')} and ${authors.length - 3} others`
 }
 
-
 function PaperCard({
   paper,
   isSaved,
@@ -96,41 +95,44 @@ function PaperCard({
   const hasLongAbstract = (paper.abstract?.length ?? 0) > 250
 
   return (
-    <article className="border-b border-[#d9d2bf] py-7 first:pt-7">
-      <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8a8573]">
+    <article className="border-b border-[#D7E0D8] py-7 first:pt-7">
+      {/* PAPER METADATA */}
+      <div className="flex flex-wrap items-center gap-2 text-xs text-[#718077]">
         {paper.source && (
-          <span className="text-[#7153c9]">
+          <span className="font-medium text-[#7555D9]">
             {paper.source}
           </span>
         )}
 
         {paper.publication_date && (
           <>
-            <span>·</span>
+            <span className="text-[#B8C5BA]">·</span>
             <span>{formatDate(paper.publication_date)}</span>
           </>
         )}
 
         {paper.type && (
           <>
-            <span>·</span>
+            <span className="text-[#B8C5BA]">·</span>
             <span>{paper.type.replaceAll('-', ' ')}</span>
           </>
         )}
       </div>
 
-      <h3 className="mt-3 font-serif text-xl leading-snug text-[#1c1b19] sm:text-2xl">
+      {/* TITLE */}
+      <h3 className="mt-3 font-serif text-xl leading-snug text-[#20342E] sm:text-2xl">
         {paper.title}
       </h3>
 
-      <p className="mt-2 text-xs leading-6 text-[#8a8573]">
+      <p className="mt-2 text-sm leading-6 text-[#53645A]">
         {formatAuthors(paper.authors)}
       </p>
 
+      {/* ABSTRACT */}
       {paper.abstract ? (
         <div className="mt-4">
           <p
-            className={`text-sm leading-7 text-[#716b61] ${
+            className={`text-sm leading-7 text-[#53645A] ${
               isAbstractExpanded ? '' : 'line-clamp-4'
             }`}
           >
@@ -144,7 +146,7 @@ function PaperCard({
                 setIsAbstractExpanded((current) => !current)
               }
               aria-expanded={isAbstractExpanded}
-              className="mt-2 text-xs font-medium text-[#7153c9] underline-offset-4 transition hover:text-[#5037a5] hover:underline"
+              className="mt-2 text-xs font-medium text-[#7555D9] underline-offset-4 transition-colors hover:text-[#5C40AD] hover:underline focus-visible:outline-2 focus-visible:outline-[#7555D9]"
             >
               {isAbstractExpanded
                 ? 'Show less ↑'
@@ -153,36 +155,38 @@ function PaperCard({
           )}
         </div>
       ) : (
-        <p className="mt-4 text-sm italic text-[#a39b8e]">
+        <p className="mt-4 text-sm text-[#89968C]">
           Abstract is not available for this paper.
         </p>
       )}
 
+      {/* TOPICS */}
       {(paper.primary_topic || paper.field) && (
         <div className="mt-4 flex flex-wrap gap-2">
           {paper.primary_topic && (
-            <span className="rounded-full bg-[#ece7f8] px-3 py-1.5 text-[10px] text-[#5037a5]">
+            <span className="border border-[#D7E0D8] bg-[#EAF0E9] px-3 py-1.5 text-xs text-[#263C36]">
               {paper.primary_topic}
             </span>
           )}
 
           {paper.field && (
-            <span className="rounded-full bg-[#ece7db] px-3 py-1.5 text-[10px] text-[#716b61]">
+            <span className="border border-[#D7E0D8] bg-[#F3F5EF] px-3 py-1.5 text-xs text-[#53645A]">
               {paper.field}
             </span>
           )}
         </div>
       )}
 
+      {/* PAPER ACTIONS */}
       <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-4 text-[11px] text-[#8a8573]">
+        <div className="flex flex-wrap items-center gap-4 text-xs text-[#718077]">
           <span className="flex items-center gap-1.5">
             <Quote size={13} />
             {Number(paper.citation_count ?? 0).toLocaleString()} citations
           </span>
 
           {paper.is_open_access && (
-            <span className="text-emerald-700">
+            <span className="border border-[#B8D7C5] bg-[#EAF0E9] px-2 py-1 text-[#263C36]">
               Open access
             </span>
           )}
@@ -193,10 +197,10 @@ function PaperCard({
             type="button"
             onClick={() => onSave(paper)}
             disabled={isSaved || isSaving}
-            className={`flex items-center gap-1.5 border px-3 py-2 text-xs transition ${
+            className={`flex items-center gap-1.5 border px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7555D9] ${
               isSaved
-                ? 'border-[#d9d2bf] bg-[#ece7db] text-[#716b61]'
-                : 'border-[#7153c9] text-[#7153c9] hover:bg-[#ece7f8]'
+                ? 'border-[#D7E0D8] bg-[#EAF0E9] text-[#53645A]'
+                : 'border-[#263C36] text-[#263C36] hover:bg-[#EAF0E9]'
             } disabled:cursor-not-allowed disabled:opacity-70`}
           >
             <Bookmark
@@ -217,7 +221,7 @@ function PaperCard({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => onView(paper, 'paper')}
-              className="flex items-center gap-1.5 text-xs text-[#7153c9] transition hover:text-[#5037a5]"
+              className="flex items-center gap-1.5 text-xs font-medium text-[#7555D9] transition-colors hover:text-[#5C40AD]"
             >
               View paper
               <ExternalLink size={13} />
@@ -230,7 +234,7 @@ function PaperCard({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => onView(paper, 'pdf')}
-              className="flex items-center gap-1.5 bg-[#1c1b19] px-3 py-2 text-xs text-white transition hover:bg-[#45377b]"
+              className="flex items-center gap-1.5 bg-[#142D29] px-3 py-2 text-xs font-medium text-[#F3F5EF] transition-colors hover:bg-[#263C36]"
             >
               <FileText size={13} />
               PDF
@@ -241,7 +245,6 @@ function PaperCard({
     </article>
   )
 }
-
 
 export default function DiscoverPage() {
   const queryClient = useQueryClient()
@@ -430,17 +433,16 @@ export default function DiscoverPage() {
 
       {/* PAGE INTRO */}
       <section>
-        <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8a8573]">
-          <Compass size={13} className="text-[#7153c9]" />
+        <div className="flex items-center gap-2 text-sm font-medium text-[#53645A]">
+          <Compass size={15} className="text-[#7555D9]" />
           Research discovery
         </div>
 
-        <h1 className="mt-5 font-serif text-4xl tracking-tight sm:text-5xl">
-          Discover something
-          <span className="text-[#7153c9]"> meaningful.</span>
+        <h1 className="mt-5 max-w-3xl font-serif text-4xl tracking-tight text-[#20342E] sm:text-5xl">
+          Discover something meaningful.
         </h1>
 
-        <p className="mt-4 max-w-xl text-sm leading-7 text-[#716b61]">
+        <p className="mt-4 max-w-xl text-sm leading-7 text-[#53645A]">
           Explore academic research, follow ideas, and find the work
           that moves your questions forward.
         </p>
@@ -450,30 +452,30 @@ export default function DiscoverPage() {
       <section className="mt-10">
         <form
           onSubmit={handleSearch}
-          className="flex items-center gap-3 border border-[#d9d2bf] bg-[#fffdf8] px-4 py-4 shadow-[0_3px_12px_rgba(28,27,25,0.025)] sm:px-5"
+          className="flex items-center gap-3 border border-[#D7E0D8] bg-white px-4 py-4 transition-colors focus-within:border-[#7555D9] sm:px-5"
         >
-          <Search size={19} className="shrink-0 text-[#8a8573]" />
+          <Search size={19} className="shrink-0 text-[#718077]" />
 
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search papers, topics, authors, or research questions..."
-            className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[#aaa296]"
+            className="min-w-0 flex-1 bg-transparent text-sm text-[#20342E] outline-none placeholder:text-[#89968C]"
           />
 
           <button
             type="submit"
             disabled={!query.trim() || isFetching}
-            className="flex shrink-0 items-center gap-2 bg-[#1c1b19] px-4 py-2.5 text-xs text-white transition hover:bg-[#45377b] disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex shrink-0 items-center gap-2 bg-[#142D29] px-4 py-2.5 text-xs font-medium text-[#F3F5EF] transition-colors hover:bg-[#263C36] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7555D9] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {isFetching ? 'Searching...' : 'Search'}
             <ArrowRight size={14} />
           </button>
         </form>
 
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-[#8a8573]">
-          <Sparkles size={13} className="text-[#7153c9]" />
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[#53645A]">
+          <Sparkles size={14} className="text-[#7555D9]" />
           <span>Try exploring:</span>
 
           {['Large language models', 'Computer vision', 'RAG systems'].map((topic) => (
@@ -481,7 +483,7 @@ export default function DiscoverPage() {
               key={topic}
               type="button"
               onClick={() => exploreTopic(topic)}
-              className="text-[#7153c9] underline-offset-4 hover:underline"
+              className="text-[#7555D9] underline-offset-4 transition-colors hover:text-[#5C40AD] hover:underline"
             >
               {topic}
             </button>
@@ -492,17 +494,17 @@ export default function DiscoverPage() {
       {/* CATEGORY FILTERS */}
       <section className="mt-12">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8a8573]">
+          <p className="text-sm font-medium text-[#53645A]">
             Browse by discipline
           </p>
 
           <button
             type="button"
             onClick={() => setShowFilters((current) => !current)}
-            className={`flex items-center gap-2 border px-3 py-2 text-xs transition ${
+            className={`flex items-center gap-2 border px-3 py-2 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#7555D9] ${
               showFilters
-                ? 'border-[#8b78c8] bg-[#ece7f8] text-[#5037a5]'
-                : 'border-[#d9d2bf] text-[#716b61] hover:bg-[#ebe5d4]'
+                ? 'border-[#B8D7C5] bg-[#EAF0E9] text-[#263C36]'
+                : 'border-[#D7E0D8] text-[#53645A] hover:bg-[#EAF0E9]'
             }`}
           >
             <SlidersHorizontal size={14} />
@@ -517,10 +519,10 @@ export default function DiscoverPage() {
               type="button"
               onClick={() => handleCategoryChange(category)}
               aria-pressed={activeCategory === category}
-              className={`shrink-0 rounded-full border px-4 py-2.5 text-xs transition ${
+              className={`shrink-0 border px-4 py-2.5 text-xs transition-colors ${
                 activeCategory === category
-                  ? 'border-[#1c1b19] bg-[#1c1b19] text-white'
-                  : 'border-[#d9d2bf] text-[#716b61] hover:bg-[#ebe5d4]'
+                  ? 'border-[#263C36] bg-[#263C36] text-[#F3F5EF]'
+                  : 'border-[#D7E0D8] text-[#53645A] hover:border-[#B8D7C5] hover:bg-[#EAF0E9]'
               }`}
             >
               {category}
@@ -529,11 +531,11 @@ export default function DiscoverPage() {
         </div>
 
         {showFilters && (
-          <div className="mt-4 grid gap-4 border border-[#d9d2bf] bg-[#fffdf8] p-5 sm:grid-cols-2">
+          <div className="mt-4 grid gap-4 border border-[#D7E0D8] bg-white p-5 sm:grid-cols-2">
             <div>
               <label
                 htmlFor="publication-year"
-                className="text-xs font-medium text-[#716b61]"
+                className="text-sm font-medium text-[#20342E]"
               >
                 Publication year
               </label>
@@ -542,7 +544,7 @@ export default function DiscoverPage() {
                 id="publication-year"
                 value={year}
                 onChange={handleYearChange}
-                className="mt-2 w-full border border-[#d9d2bf] bg-transparent px-3 py-2.5 text-sm outline-none"
+                className="mt-2 w-full border border-[#D7E0D8] bg-[#F3F5EF] px-3 py-2.5 text-sm text-[#20342E] outline-none focus:border-[#7555D9]"
               >
                 <option value="">Any year</option>
                 <option value="2026">2026</option>
@@ -555,7 +557,7 @@ export default function DiscoverPage() {
             <div>
               <label
                 htmlFor="sort-order"
-                className="text-xs font-medium text-[#716b61]"
+                className="text-sm font-medium text-[#20342E]"
               >
                 Sort results
               </label>
@@ -564,7 +566,7 @@ export default function DiscoverPage() {
                 id="sort-order"
                 value={sortBy}
                 onChange={handleSortChange}
-                className="mt-2 w-full border border-[#d9d2bf] bg-transparent px-3 py-2.5 text-sm outline-none"
+                className="mt-2 w-full border border-[#D7E0D8] bg-[#F3F5EF] px-3 py-2.5 text-sm text-[#20342E] outline-none focus:border-[#7555D9]"
               >
                 {sortOptions.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -579,18 +581,18 @@ export default function DiscoverPage() {
 
       {/* RESULTS */}
       <section className="mt-12">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#d9d2bf] pb-5">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#D7E0D8] pb-5">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8a8573]">
+            <p className="text-sm font-medium text-[#53645A]">
               Research catalogue
             </p>
 
-            <h2 className="mt-2 font-serif text-2xl">
+            <h2 className="mt-2 font-serif text-2xl text-[#20342E]">
               Research papers
             </h2>
 
             {hasActiveDiscovery && !isError && (
-              <p className="mt-2 text-xs text-[#8a8573]">
+              <p className="mt-2 text-xs text-[#718077]">
                 {totalCount.toLocaleString()} papers
                 {submittedQuery ? ` matching "${submittedQuery}"` : ''}
                 {activeCategory !== 'All research'
@@ -601,7 +603,7 @@ export default function DiscoverPage() {
           </div>
 
           {hasActiveDiscovery && (
-            <div className="flex items-center gap-2 text-xs text-[#8a8573]">
+            <div className="flex items-center gap-2 text-xs text-[#53645A]">
               <ArrowDownUp size={14} />
               {sortOptions.find((option) => option.value === sortBy)?.label}
             </div>
@@ -618,15 +620,15 @@ export default function DiscoverPage() {
         {/* INITIAL STATE */}
         {!hasActiveDiscovery && (
           <div className="py-20 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#ece7db]">
-              <BookOpen size={24} className="text-[#8a8573]" />
+            <div className="mx-auto flex h-14 w-14 items-center justify-center bg-[#EAF0E9] text-[#263C36]">
+              <BookOpen size={24} />
             </div>
 
-            <h3 className="mt-5 font-serif text-2xl">
+            <h3 className="mt-5 font-serif text-2xl text-[#20342E]">
               Your next discovery awaits.
             </h3>
 
-            <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-[#8a8573]">
+            <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-[#53645A]">
               Search for a topic, explore a discipline, or follow a
               research question to find relevant academic papers.
             </p>
@@ -634,7 +636,7 @@ export default function DiscoverPage() {
             <button
               type="button"
               onClick={() => handleCategoryChange('Artificial Intelligence')}
-              className="mt-6 bg-[#1c1b19] px-4 py-2.5 text-xs text-white transition hover:bg-[#45377b]"
+              className="mt-6 bg-[#142D29] px-4 py-2.5 text-xs font-medium text-[#F3F5EF] transition-colors hover:bg-[#263C36]"
             >
               Explore AI research
             </button>
@@ -644,9 +646,9 @@ export default function DiscoverPage() {
         {/* LOADING STATE */}
         {hasActiveDiscovery && isPending && (
           <div className="py-20 text-center">
-            <RefreshCw size={25} className="mx-auto animate-spin text-[#7153c9]" />
+            <RefreshCw size={25} className="mx-auto animate-spin text-[#7555D9]" />
 
-            <p className="mt-4 text-sm text-[#8a8573]">
+            <p className="mt-4 text-sm text-[#53645A]">
               Searching academic research...
             </p>
           </div>
@@ -655,18 +657,18 @@ export default function DiscoverPage() {
         {/* ERROR STATE */}
         {hasActiveDiscovery && isError && (
           <div className="py-16 text-center">
-            <h3 className="font-serif text-2xl">
+            <h3 className="font-serif text-2xl text-[#20342E]">
               We couldn't retrieve your results.
             </h3>
 
-            <p className="mt-3 text-sm text-[#8a8573]">
+            <p className="mt-3 text-sm text-[#53645A]">
               {error?.message || 'Something went wrong while searching.'}
             </p>
 
             <button
               type="button"
               onClick={() => refetch()}
-              className="mt-6 inline-flex items-center gap-2 bg-[#1c1b19] px-4 py-2.5 text-xs text-white hover:bg-[#45377b]"
+              className="mt-6 inline-flex items-center gap-2 bg-[#142D29] px-4 py-2.5 text-xs font-medium text-[#F3F5EF] transition-colors hover:bg-[#263C36]"
             >
               <RefreshCw size={13} />
               Try again
@@ -681,7 +683,7 @@ export default function DiscoverPage() {
           results.length > 0 && (
             <>
               {isFetching && (
-                <p className="mt-3 text-xs text-[#8a8573]">
+                <p className="mt-3 text-xs text-[#718077]">
                   Updating results...
                 </p>
               )}
@@ -704,7 +706,7 @@ export default function DiscoverPage() {
 
               {/* PAGINATION */}
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-                <p className="text-xs text-[#8a8573]">
+                <p className="text-xs text-[#53645A]">
                   Page {page} of {Math.max(totalPages, 1)}
                 </p>
 
@@ -713,7 +715,7 @@ export default function DiscoverPage() {
                     type="button"
                     disabled={page <= 1 || isFetching}
                     onClick={() => setPage((current) => current - 1)}
-                    className="flex items-center gap-2 border border-[#d9d2bf] px-3 py-2 text-xs text-[#716b61] hover:bg-[#ebe5d4] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="flex items-center gap-2 border border-[#D7E0D8] px-3 py-2 text-xs text-[#53645A] transition-colors hover:bg-[#EAF0E9] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <ArrowLeft size={13} />
                     Previous
@@ -723,7 +725,7 @@ export default function DiscoverPage() {
                     type="button"
                     disabled={page >= totalPages || isFetching}
                     onClick={() => setPage((current) => current + 1)}
-                    className="flex items-center gap-2 bg-[#1c1b19] px-3 py-2 text-xs text-white hover:bg-[#45377b] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="flex items-center gap-2 bg-[#142D29] px-3 py-2 text-xs text-[#F3F5EF] transition-colors hover:bg-[#263C36] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Next
                     <ArrowRight size={13} />
@@ -739,20 +741,20 @@ export default function DiscoverPage() {
           !isError &&
           results.length === 0 && (
             <div className="py-20 text-center">
-              <BookOpen size={26} className="mx-auto text-[#8a8573]" />
+              <BookOpen size={26} className="mx-auto text-[#718077]" />
 
-              <h3 className="mt-5 font-serif text-2xl">
+              <h3 className="mt-5 font-serif text-2xl text-[#20342E]">
                 No papers found.
               </h3>
 
-              <p className="mt-3 text-sm text-[#8a8573]">
+              <p className="mt-3 text-sm text-[#53645A]">
                 Try a different search term or broaden your filters.
               </p>
 
               <button
                 type="button"
                 onClick={clearFilters}
-                className="mt-6 border border-[#d9d2bf] px-4 py-2.5 text-xs text-[#716b61] hover:bg-[#ebe5d4]"
+                className="mt-6 border border-[#D7E0D8] px-4 py-2.5 text-xs text-[#53645A] transition-colors hover:bg-[#EAF0E9]"
               >
                 Clear filters
               </button>
@@ -761,8 +763,8 @@ export default function DiscoverPage() {
       </section>
 
       {/* NOTE */}
-      <div className="mt-8 flex items-start gap-3 border-t border-[#d9d2bf] pt-5 text-xs leading-6 text-[#8a8573]">
-        <Bookmark size={15} className="mt-0.5 shrink-0 text-[#7153c9]" />
+      <div className="mt-8 flex items-start gap-3 border-t border-[#D7E0D8] pt-5 text-xs leading-6 text-[#53645A]">
+        <Bookmark size={15} className="mt-0.5 shrink-0 text-[#7555D9]" />
 
         <p>
           Save interesting papers to your library and organize them into

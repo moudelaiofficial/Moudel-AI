@@ -9,41 +9,40 @@ export default function ZeraMessage({ message }) {
   return (
     <article className={isAssistant ? '' : 'flex justify-end'}>
       {isAssistant ? (
-        <div className="overflow-hidden rounded-sm border border-[#ded7c9] bg-[#fffdf8]">
+        <div className="overflow-hidden border border-[#D7E0D8] bg-white">
 
           {/* Assistant identity */}
-          <div className="flex items-center justify-between border-b border-[#e8e1d5] px-5 py-3 sm:px-7">
+          <div className="flex items-center justify-between border-b border-[#D7E0D8] px-5 py-3 sm:px-7">
             <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#eae4f7] font-serif text-sm italic text-[#60489f]">
+              <div className="flex h-8 w-8 items-center justify-center bg-[#142D29] font-serif text-sm text-[#F3F5EF]">
                 Z
               </div>
 
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#766d60]">
+                <p className="text-xs font-semibold text-[#20342E]">
                   ZERA
                 </p>
-                <p className="mt-0.5 text-[9px] tracking-wide text-[#a09787]">
+                <p className="mt-0.5 text-xs text-[#718077]">
                   Research intelligence
                 </p>
               </div>
             </div>
 
-            <Sparkles size={15} className="text-[#9279c7]" />
+            <Sparkles size={16} strokeWidth={1.6} className="text-[#7555D9]" />
           </div>
 
           {/* Research response */}
           <div className="px-5 py-7 sm:px-8 sm:py-9 lg:px-10">
-
             <div
               className="
                 prose prose-base max-w-none
-                text-[14px] sm:text-[15px]
-                leading-[1.9] text-[#49443b]
+                font-sans text-sm sm:text-[15px]
+                leading-[1.9] text-[#53645A]
 
                 prose-headings:font-serif
                 prose-headings:font-normal
                 prose-headings:tracking-tight
-                prose-headings:text-[#292720]
+                prose-headings:text-[#20342E]
 
                 prose-h1:mb-6
                 prose-h1:mt-0
@@ -53,7 +52,7 @@ export default function ZeraMessage({ message }) {
                 prose-h2:mb-5
                 prose-h2:mt-11
                 prose-h2:border-b
-                prose-h2:border-[#e8e1d5]
+                prose-h2:border-[#D7E0D8]
                 prose-h2:pb-3
                 prose-h2:text-2xl
                 prose-h2:leading-snug
@@ -67,7 +66,7 @@ export default function ZeraMessage({ message }) {
                 prose-p:leading-[1.9]
 
                 prose-strong:font-semibold
-                prose-strong:text-[#292720]
+                prose-strong:text-[#20342E]
 
                 prose-ul:my-5
                 prose-ol:my-5
@@ -77,49 +76,49 @@ export default function ZeraMessage({ message }) {
                 prose-li:my-2
                 prose-li:pl-1
                 prose-li:leading-8
-                prose-li:marker:text-[#9279c7]
+                prose-li:marker:text-[#7555D9]
 
                 prose-a:font-medium
-                prose-a:text-[#7058b2]
+                prose-a:text-[#7555D9]
                 prose-a:underline-offset-4
-                hover:prose-a:text-[#49338c]
+                hover:prose-a:text-[#5940B5]
 
                 prose-blockquote:my-7
                 prose-blockquote:border-l-[3px]
-                prose-blockquote:border-[#b9a8df]
-                prose-blockquote:bg-[#f5f1f8]
+                prose-blockquote:border-[#B8D7C5]
+                prose-blockquote:bg-[#EAF0E9]
                 prose-blockquote:px-5
                 prose-blockquote:py-2
                 prose-blockquote:not-italic
-                prose-blockquote:text-[#756c60]
+                prose-blockquote:text-[#53645A]
 
                 prose-hr:my-9
-                prose-hr:border-[#e8e1d5]
+                prose-hr:border-[#D7E0D8]
 
                 prose-table:text-sm
-                prose-th:bg-[#f3efe6]
+                prose-th:bg-[#EAF0E9]
                 prose-th:px-3
                 prose-th:py-3
                 prose-th:text-left
                 prose-th:font-semibold
-                prose-th:text-[#49443b]
-                prose-td:border-[#e8e1d5]
+                prose-th:text-[#20342E]
+                prose-td:border-[#D7E0D8]
                 prose-td:px-3
                 prose-td:py-3
 
                 prose-code:rounded
-                prose-code:bg-[#f0ece4]
+                prose-code:bg-[#EAF0E9]
                 prose-code:px-1.5
                 prose-code:py-0.5
-                prose-code:text-[#60489f]
+                prose-code:text-[#5940B5]
                 prose-code:before:content-none
                 prose-code:after:content-none
 
-                prose-pre:rounded-sm
+                prose-pre:rounded-none
                 prose-pre:border
-                prose-pre:border-[#e8e1d5]
-                prose-pre:bg-[#f4f0e8]
-                prose-pre:text-[#39352e]
+                prose-pre:border-[#D7E0D8]
+                prose-pre:bg-[#F3F5EF]
+                prose-pre:text-[#20342E]
               "
             >
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
@@ -129,12 +128,12 @@ export default function ZeraMessage({ message }) {
           </div>
 
           {/* Editorial footer */}
-          <div className="flex items-center justify-between border-t border-[#e8e1d5] bg-[#faf7f0] px-5 py-3 sm:px-7">
-            <span className="text-[9px] uppercase tracking-[0.15em] text-[#9a907f]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#D7E0D8] bg-[#F3F5EF] px-5 py-3 sm:px-7">
+            <span className="text-xs text-[#718077]">
               Moudel / ZERA
             </span>
 
-            <span className="text-[9px] text-[#9a907f]">
+            <span className="text-xs text-[#718077]">
               Evidence-grounded research
             </span>
           </div>
@@ -142,16 +141,16 @@ export default function ZeraMessage({ message }) {
       ) : (
         /* User message */
         <div className="flex max-w-[85%] items-start gap-3">
-          <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#eae4f7] font-serif text-sm text-[#60489f]">
+          <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center bg-[#263C36] font-serif text-sm text-[#F3F5EF]">
             M
           </div>
 
-          <div className="border border-[#ded7c9] bg-[#f0ece2] px-5 py-4">
-            <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#8b8172]">
+          <div className="border border-[#D7E0D8] bg-[#EAF0E9] px-5 py-4">
+            <p className="mb-2 text-xs font-medium text-[#718077]">
               You asked
             </p>
 
-            <div className="whitespace-pre-wrap text-sm leading-7 text-[#39352e]">
+            <div className="whitespace-pre-wrap text-sm leading-7 text-[#20342E]">
               {message.content}
             </div>
           </div>
