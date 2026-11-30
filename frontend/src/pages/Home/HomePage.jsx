@@ -1,22 +1,29 @@
-
 import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
-  CornerDownRight,
-  FileText,
   FolderOpen,
-  History,
-  Link2,
   Menu,
-  Pencil,
   Search,
-  Tag,
   X,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SEO from '../../components/SEO.jsx'
+
+/* ------------------------------------------------------------------ */
+/* Site details. Edit these before shipping.                           */
+/* ------------------------------------------------------------------ */
+
+const SITE = {
+  email: 'hello@moudelai.com',
+  status:
+    'Moudel is in early access. The previews on this page are illustrative examples, not a live account.',
+  // TODO: replace with the real name(s), role and location.
+  builtBy: 'Moudel is built by [Your name], [City, Country].',
+  aboutTitle: 'Built by a researcher who kept losing the thread.',
+  aboutBody:
+    'Moudel started from a simple frustration: finding a paper is easy, but remembering why it mattered is not. We are building a workspace that keeps the question, the sources and the notes together, so your reasoning is still there when you come back to it.',
+}
 
 const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7555D9]'
@@ -37,6 +44,7 @@ const navigationItems = [
   { label: 'Product', href: '#product' },
   { label: 'Research workflow', href: '#how-it-works' },
   { label: 'Workspace', href: '#workspace' },
+  { label: 'About', href: '#about' },
 ]
 
 const topics = ['Climate science', 'Medical AI', 'Language models']
@@ -242,20 +250,13 @@ const features = [
     text:
       'Organize sources into collections built around a topic, project or research direction.',
     detail: (
-      <div className="flex items-center gap-3 border border-[#D7E0D8] bg-[#E8EEE8] px-4 py-3">
-        <FolderOpen
-          size={17}
-          className="shrink-0 text-[#263C36]"
-          aria-hidden="true"
-        />
-        <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-[#20342E]">
-            Long-context research
-          </p>
-          <p className="mt-1 text-xs text-[#53645A]">
-            Example collection
-          </p>
-        </div>
+      <div className="border border-[#D7E0D8] bg-[#E8EEE8] px-4 py-3">
+        <p className="truncate text-sm font-medium text-[#20342E]">
+          Long-context research
+        </p>
+        <p className="mt-1 text-xs text-[#53645A]">
+          Example collection
+        </p>
       </div>
     ),
   },
@@ -284,8 +285,7 @@ const features = [
       'Revisit previous questions, saved sources and earlier observations instead of rebuilding your research trail from memory.',
     detail: (
       <div className="border-t border-[#D7E0D8] pt-4">
-        <p className="flex items-center gap-2 text-xs font-medium text-[#53645A]">
-          <History size={13} aria-hidden="true" />
+        <p className="text-xs font-medium text-[#53645A]">
           A previous research direction
         </p>
         <p className="mt-2 font-serif text-lg leading-snug text-[#20342E]">
@@ -553,14 +553,12 @@ function HeroCluster() {
           </p>
 
           <p className="mt-3 flex items-center gap-1 text-xs text-[#53645A]">
-            <CornerDownRight size={12} aria-hidden="true" />
             Related to <Citation n={2} />
           </p>
         </div>
       </div>
 
       <div className="mt-7 flex flex-wrap items-center gap-2.5 border-t border-[#D7E0D8] pt-5 text-sm">
-        <FolderOpen size={15} className="text-[#263C36]" aria-hidden="true" />
         <span className="text-[#53645A]">Collection</span>
         <span className="font-medium text-[#20342E]">
           Long-context research
@@ -582,13 +580,18 @@ function Hero() {
               as="h1"
               className="max-w-5xl text-[clamp(2.6rem,7vw,6.5rem)] leading-[1.04]"
             >
-              A research workspace for questions, papers and connected ideas.
+              Keep your research connected.
             </Heading>
 
             <p className="mt-7 max-w-2xl text-lg leading-8 text-[#53645A]">
-              Moudel helps you explore academic papers, organize sources
-              into collections, capture research notes and return to the
-              connections you discover along the way.
+              Moudel is a research workspace for questions, papers and
+              connected ideas. Explore academic papers, organize sources
+              into collections, capture notes linked to their sources
+              and return to the connections you discover along the way.
+            </p>
+
+            <p className="mt-4 max-w-2xl text-sm leading-6 text-[#53645A]">
+              {SITE.status}
             </p>
           </div>
 
@@ -618,7 +621,6 @@ function Hero() {
 
               <a href="#product" className={textLink}>
                 See how research connects
-                <ArrowRight size={14} aria-hidden="true" />
               </a>
             </div>
 
@@ -856,8 +858,7 @@ function Constellation() {
                     }}
                     className={`${mapPosition} max-lg:ml-2 max-lg:border-l max-lg:border-[#B8D7C5] max-lg:pl-5 lg:left-[var(--x)] lg:top-[var(--y)] lg:w-[15rem] lg:border-t lg:border-[#B8D7C5] lg:pt-3`}
                   >
-                    <p className="flex items-center gap-1.5 text-xs text-[#53645A] lg:hidden">
-                      <CornerDownRight size={12} aria-hidden="true" />
+                    <p className="text-xs text-[#53645A] lg:hidden">
                       {paper.relation}
                     </p>
 
@@ -902,8 +903,7 @@ function Constellation() {
               <div
                 className={`${mapPosition} max-lg:ml-2 max-lg:border-l max-lg:border-[#7555D9] max-lg:pl-5 lg:left-[40%] lg:top-[87.5%] lg:w-[17rem]`}
               >
-                <p className="flex items-center gap-1.5 text-xs font-medium text-[#53645A]">
-                  <Pencil size={12} aria-hidden="true" />
+                <p className="text-xs font-medium text-[#53645A]">
                   Research note
                 </p>
 
@@ -1071,8 +1071,7 @@ function Workspace() {
               How does retrieval affect long-context reasoning?
             </p>
 
-            <p className="mt-12 flex items-center gap-2 text-xs font-medium text-[#53645A]">
-              <FileText size={13} aria-hidden="true" />
+            <p className="mt-12 text-xs font-medium text-[#53645A]">
               Research sources
             </p>
 
@@ -1104,8 +1103,7 @@ function Workspace() {
 
                   {paper.note && (
                     <div className="border-l-2 border-[#7555D9] pl-4">
-                      <p className="flex items-center gap-1.5 text-xs font-medium text-[#53645A]">
-                        <Pencil size={11} aria-hidden="true" />
+                      <p className="text-xs font-medium text-[#53645A]">
                         Research note
                       </p>
 
@@ -1114,7 +1112,6 @@ function Workspace() {
                       </p>
 
                       <p className="mt-2 flex items-center gap-1 text-xs text-[#53645A]">
-                        <Link2 size={12} aria-hidden="true" />
                         Linked to <Citation n={2} />
                       </p>
                     </div>
@@ -1125,8 +1122,7 @@ function Workspace() {
           </div>
 
           <aside className="border-t border-[#D7E0D8] p-5 sm:p-8 lg:border-l lg:border-t-0 lg:px-6">
-            <p className="flex items-center gap-2 text-xs font-medium text-[#53645A]">
-              <Tag size={13} aria-hidden="true" />
+            <p className="text-xs font-medium text-[#53645A]">
               Research tags
             </p>
 
@@ -1136,8 +1132,7 @@ function Workspace() {
               <Chip tone="sage">Foundations</Chip>
             </div>
 
-            <p className="mt-9 flex items-center gap-2 text-xs font-medium text-[#53645A]">
-              <History size={13} aria-hidden="true" />
+            <p className="mt-9 text-xs font-medium text-[#53645A]">
               Research context
             </p>
 
@@ -1230,6 +1225,54 @@ function Features() {
 }
 
 /* ------------------------------------------------------------------ */
+/* About                                                                */
+/* ------------------------------------------------------------------ */
+
+function About() {
+  return (
+    <section
+      id="about"
+      aria-labelledby="about-title"
+      className="scroll-mt-4 border-t border-[#D7E0D8] px-4 py-24 sm:px-8 sm:py-32"
+    >
+      <div className="mx-auto max-w-[1400px]">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <Heading
+              id="about-title"
+              className="text-[clamp(2rem,5vw,3.75rem)] leading-[1.08]"
+            >
+              {SITE.aboutTitle}
+            </Heading>
+
+            <p className="mt-6 max-w-2xl text-base leading-7 text-[#53645A]">
+              {SITE.aboutBody}
+            </p>
+          </div>
+
+          <div className="border-l-2 border-[#B8D7C5] pl-5 lg:col-span-3 lg:col-start-9 lg:self-end">
+            <p className="text-sm leading-6 text-[#53645A]">
+              {SITE.builtBy}
+            </p>
+
+            <p className="mt-4 text-sm font-medium text-[#20342E]">
+              Questions or feedback
+            </p>
+
+            <a
+              href={`mailto:${SITE.email}`}
+              className={`${textLink} mt-2`}
+            >
+              {SITE.email}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
 /* Closing                                                              */
 /* ------------------------------------------------------------------ */
 
@@ -1246,7 +1289,7 @@ function Closing() {
               id="closing-title"
               className="max-w-5xl text-[clamp(2.5rem,7vw,5.5rem)] leading-[1.04] !text-[#F3F5EF]"
             >
-              Give your research a place to develop.
+              A place for research to develop.
             </Heading>
 
             <p className="mt-6 max-w-xl text-base leading-7 text-[#D1DDD4]">
@@ -1331,6 +1374,16 @@ function Footer() {
 
           <div>
             <p className="mb-3 text-sm font-medium text-[#20342E]">
+              Contact
+            </p>
+
+            <a href={`mailto:${SITE.email}`} className={linkClass}>
+              {SITE.email}
+            </a>
+          </div>
+
+          <div>
+            <p className="mb-3 text-sm font-medium text-[#20342E]">
               Legal
             </p>
 
@@ -1393,6 +1446,7 @@ function HomePage() {
         <Progress />
         <Workspace />
         <Features />
+        <About />
         <Closing />
       </main>
 
