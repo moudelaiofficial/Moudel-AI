@@ -4,7 +4,7 @@ const SITE_NAME = 'Moudel AI'
 const SITE_URL = 'https://www.moudelai.com'
 
 // TODO: change to the address you actually monitor.
-const CONTACT_EMAIL = 'hello@moudelai.com'
+const CONTACT_EMAIL = 'moudelai@gmail.com'
 
 const DEFAULT_TITLE =
   'Moudel AI | Research Workspace for Papers and Ideas'
@@ -13,7 +13,7 @@ const DEFAULT_DESCRIPTION =
   'Moudel AI is a research workspace for exploring academic papers, organizing sources into collections, capturing research notes, and developing connected ideas.'
 
 // TODO: add a 1200x630 PNG at public/og-image.png (a workspace screenshot works).
-const DEFAULT_IMAGE = '/og-image.png'
+const DEFAULT_IMAGE = '/moudel-favicon.png'
 const DEFAULT_IMAGE_ALT =
   'Moudel AI research workspace showing a research question, linked papers and a note'
 

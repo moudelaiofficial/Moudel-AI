@@ -15,11 +15,11 @@ import SEO from '../../components/SEO.jsx'
 /* ------------------------------------------------------------------ */
 
 const SITE = {
-  email: 'hello@moudelai.com',
+  email: 'moudelai@gmail.com',
   status:
     'Moudel is in early access. The previews on this page are illustrative examples, not a live account.',
   // TODO: replace with the real name(s), role and location.
-  builtBy: 'Moudel is built by [Your name], [City, Country].',
+  builtBy: 'Moudel is built by [Moudel], [Kerala, India].',
   aboutTitle: 'Built by a researcher who kept losing the thread.',
   aboutBody:
     'Moudel started from a simple frustration: finding a paper is easy, but remembering why it mattered is not. We are building a workspace that keeps the question, the sources and the notes together, so your reasoning is still there when you come back to it.',
