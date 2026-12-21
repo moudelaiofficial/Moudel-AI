@@ -24,17 +24,27 @@ app.include_router(
     tags=["Research Corpus"],
 )
 
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5173",
-        "https://moudel-ai.vercel.app",
         "https://moudelai.com",
         "https://www.moudelai.com",
     ],
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=[
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS",
+    ],
+    allow_headers=[
+        "Authorization",
+        "Content-Type",
+        "Accept",
+    ],
 )
 
 app.include_router(
@@ -199,7 +209,23 @@ async def delete_account(
         "message": "Your account and associated personal data have been deleted.",
     }
 
+@app.middleware("http")
+async def security_headers(request, call_next):
+    response = await call_next(request)
 
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = (
+        "strict-origin-when-cross-origin"
+    )
+    response.headers["X-Permitted-Cross-Domain-Policies"] = "none"
+
+    if request.url.scheme == "https":
+        response.headers["Strict-Transport-Security"] = (
+            "max-age=31536000"
+        )
+
+    return response
 
 @app.get("/health/live", tags=["Health"])
 async def liveness():
