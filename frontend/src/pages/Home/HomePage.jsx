@@ -1,12 +1,4 @@
 import { useEffect, useMemo, useState } from 'react'
-import {
-  ArrowRight,
-  ArrowUpRight,
-  FolderOpen,
-  Menu,
-  Search,
-  X,
-} from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SEO from '../../components/SEO.jsx'
 
@@ -15,11 +7,11 @@ import SEO from '../../components/SEO.jsx'
 /* ------------------------------------------------------------------ */
 
 const SITE = {
-  email: 'moudelai@gmail.com',
+  email: 'hello@moudelai.com',
   status:
     'Moudel is in early access. The previews on this page are illustrative examples, not a live account.',
   // TODO: replace with the real name(s), role and location.
-  builtBy: 'Moudel is built by [Moudel], [Kerala, India].',
+  builtBy: 'Moudel is built in Kerala, India.',
   aboutTitle: 'Built by a researcher who kept losing the thread.',
   aboutBody:
     'Moudel started from a simple frustration: finding a paper is easy, but remembering why it mattered is not. We are building a workspace that keeps the question, the sources and the notes together, so your reasoning is still there when you come back to it.',
@@ -188,7 +180,7 @@ const progression = [
     label: 'Notes',
     session: 'Reflection',
     body: (
-      <p className="font-serif text-xl leading-snug text-[#7555D9]">
+      <p className="font-serif text-xl leading-snug text-[#6245BD]">
         Evidence selection may matter as much as context length.
       </p>
     ),
@@ -434,14 +426,9 @@ function Header() {
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          className={`grid size-10 place-items-center border border-[#D7E0D8] text-[#20342E] hover:bg-[#E2ECE4] md:hidden ${transition} ${focusRing}`}
+          className={`h-10 border border-[#D7E0D8] px-4 text-[13px] font-medium text-[#20342E] hover:bg-[#E2ECE4] md:hidden ${transition} ${focusRing}`}
         >
-          {open ? (
-            <X size={18} aria-hidden="true" />
-          ) : (
-            <Menu size={18} aria-hidden="true" />
-          )}
+          {open ? 'Close' : 'Menu'}
         </button>
       </div>
 
@@ -616,7 +603,6 @@ function Hero() {
             <div className="flex flex-col items-start gap-5">
               <Link to="/signup" className={primaryButton}>
                 Create a research workspace
-                <ArrowRight size={16} aria-hidden="true" />
               </Link>
 
               <a href="#product" className={textLink}>
@@ -800,9 +786,8 @@ function Constellation() {
             >
               <label
                 htmlFor="journal-query"
-                className="flex items-center gap-2 text-sm font-medium text-[#20342E]"
+                className="block text-sm font-medium text-[#20342E]"
               >
-                <Search size={14} aria-hidden="true" />
                 Research question
               </label>
 
@@ -813,7 +798,7 @@ function Constellation() {
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="What do you want to understand?"
                 autoComplete="off"
-                className={`mt-3 w-full rounded-none border-0 border-b border-[#D7E0D8] bg-transparent px-0 py-3 font-serif text-xl text-[#20342E] placeholder:text-[#718077] focus:border-[#7555D9] focus:outline-none ${focusRing}`}
+                className={`mt-3 w-full rounded-none border-0 border-b border-[#B8C8BC] bg-transparent px-0 py-3 font-serif text-xl text-[#20342E] placeholder:text-[#718077] hover:border-[#263C36] focus:border-[#7555D9] ${transition} ${focusRing}`}
               />
 
               <button
@@ -821,7 +806,6 @@ function Constellation() {
                 className={`${primaryButton} mt-5 w-full !py-3`}
               >
                 Explore example
-                <ArrowRight size={15} aria-hidden="true" />
               </button>
             </form>
 
@@ -915,8 +899,10 @@ function Constellation() {
               <div
                 className={`${mapPosition} max-lg:ml-2 lg:left-[80%] lg:top-[91.4%]`}
               >
-                <span className="inline-flex items-center gap-2.5 border border-[#B8D7C5] bg-[#E2ECE4] px-3.5 py-2 text-sm text-[#263C36]">
-                  <FolderOpen size={15} aria-hidden="true" />
+                <span className="inline-flex flex-col border border-[#B8D7C5] bg-[#E2ECE4] px-3.5 py-2 text-sm text-[#263C36]">
+                  <span className="text-[11px] text-[#53645A]">
+                    Collection
+                  </span>
                   <span className="font-medium">
                     {sample.collection}
                   </span>
@@ -925,7 +911,7 @@ function Constellation() {
             </>
           ) : (
             <div
-              className={`${mapPosition} max-w-md border border-dashed border-[#B8C8BC] px-5 py-6 text-center lg:left-1/2 lg:top-[86%] lg:w-[26rem]`}
+              className={`${mapPosition} max-w-md border border-dashed border-[#B8C8BC] px-5 py-6 text-left lg:left-1/2 lg:top-[86%] lg:w-[26rem]`}
             >
               <p className="font-serif text-xl text-[#20342E]">
                 No matching example
@@ -973,11 +959,10 @@ function Progress() {
         </div>
 
         <ol className="mt-16 lg:grid lg:grid-cols-4 lg:items-start">
-          {progression.map((stage, index) => (
+          {progression.map((stage) => (
             <li
               key={stage.label}
-              style={{ '--i': index }}
-              className="relative border-t border-[#D7E0D8] pb-10 pt-5 lg:mt-[calc(var(--i)*4.5rem)] lg:border-l lg:pl-6 lg:pr-5 lg:first:border-l-0 lg:first:pl-0"
+              className="relative border-t border-[#D7E0D8] pb-10 pt-5 lg:border-l lg:pl-6 lg:pr-5 lg:first:border-l-0 lg:first:pl-0"
             >
               <span
                 aria-hidden="true"
@@ -1045,22 +1030,28 @@ function Workspace() {
         <div
           role="group"
           aria-label="Illustrative research workspace"
-          className="mt-12 border border-[#D7E0D8] bg-white lg:grid lg:grid-cols-[4.5rem_minmax(0,1fr)_14rem]"
+          className="mt-12 border border-[#D7E0D8] bg-white lg:grid lg:grid-cols-[11rem_minmax(0,1fr)_14rem]"
         >
-          <ul className="flex overflow-x-auto border-b border-[#D7E0D8] lg:flex-col lg:overflow-visible lg:border-b-0 lg:border-r">
-            {collections.map((collection) => (
-              <li
-                key={collection.name}
-                className={`shrink-0 whitespace-nowrap px-4 py-3 text-xs lg:flex-1 lg:px-0 lg:py-6 lg:text-center lg:[writing-mode:vertical-rl] lg:rotate-180 ${
-                  collection.active
-                    ? 'bg-[#E2ECE4] font-medium text-[#263C36]'
-                    : 'text-[#53645A]'
-                }`}
-              >
-                {collection.name}
-              </li>
-            ))}
-          </ul>
+          <div className="border-b border-[#D7E0D8] lg:border-b-0 lg:border-r">
+            <p className="hidden px-5 pt-5 text-xs font-medium text-[#53645A] lg:block">
+              Collections
+            </p>
+
+            <ul className="flex overflow-x-auto lg:mt-3 lg:flex-col lg:overflow-visible lg:pb-4">
+              {collections.map((collection) => (
+                <li
+                  key={collection.name}
+                  className={`shrink-0 whitespace-nowrap px-4 py-3 text-xs lg:whitespace-normal lg:border-l-2 lg:px-5 lg:py-2.5 ${
+                    collection.active
+                      ? 'bg-[#E2ECE4] font-medium text-[#263C36] lg:border-[#7555D9]'
+                      : 'text-[#53645A] lg:border-transparent'
+                  }`}
+                >
+                  {collection.name}
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <div className="min-w-0 p-5 sm:p-10">
             <p className="text-sm font-medium text-[#53645A]">
@@ -1194,13 +1185,11 @@ function Features() {
           </div>
         </div>
 
-        <ol className="mt-14">
-          {features.map((feature, index) => (
+        <ol className="mt-14 lg:ml-[25%]">
+          {features.map((feature) => (
             <li
               key={feature.title}
-              className={`grid gap-6 border-t border-[#D7E0D8] py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:gap-10 ${
-                index % 2 === 1 ? 'lg:ml-[10%]' : ''
-              }`}
+              className="grid gap-6 border-t border-[#D7E0D8] py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:gap-10"
             >
               <div className="max-w-2xl">
                 <Heading
@@ -1301,10 +1290,9 @@ function Closing() {
           <div className="lg:col-span-3 lg:col-start-10">
             <Link
               to="/signup"
-              className="inline-flex items-center gap-3 border border-[#B8D7C5] px-5 py-4 text-sm font-medium text-[#F3F5EF] hover:bg-[#263C36] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B8D7C5]"
+              className="inline-flex items-center bg-[#F3F5EF] px-6 py-4 text-sm font-medium text-[#142D29] transition-colors duration-150 hover:bg-[#E2ECE4] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B8D7C5]"
             >
               Create a research workspace
-              <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
         </div>
