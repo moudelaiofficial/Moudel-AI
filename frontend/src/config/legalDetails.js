@@ -19,6 +19,14 @@ export const BACKUP_DAYS = 90
 // How quickly you reply to privacy requests and complaints.
 export const RESPONSE_DAYS = 30
 
+// How much notice you give before significant changes to the Terms or before
+// you shut the service down. Only publish what you will actually do.
+export const NOTICE_DAYS = 14
+
+// City whose courts you want to handle disputes, e.g. 'Kochi, Kerala'.
+// Leave empty to say "the competent courts in India". Ask your lawyer.
+export const COURTS_LOCATION = ''
+
 // Where your main database is hosted, e.g. 'Singapore'. Leave empty to omit.
 export const DATA_REGION = ''
 
